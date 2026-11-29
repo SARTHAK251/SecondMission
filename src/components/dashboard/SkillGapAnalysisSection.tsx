@@ -564,7 +564,7 @@ export default function SkillGapAnalysisSection({
               title={`Needs Assessment: ${needsAssessmentCount}`}
             />
             <div
-              className="bg-slate-300 h-2 transition-all duration-500"
+              className="bg-[#D6DCD2] h-2 transition-all duration-500"
               style={{ width: `${(notYetDemonstratedCount / totalReqs) * 100}%` }}
               title={`Not Yet Demonstrated: ${notYetDemonstratedCount}`}
             />
@@ -632,20 +632,20 @@ export default function SkillGapAnalysisSection({
           onClick={() => setFilter(filter === "not_yet_demonstrated" ? "all" : "not_yet_demonstrated")}
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             filter === "not_yet_demonstrated"
-              ? "ring-2 ring-slate-500 bg-slate-100 border-slate-300"
-              : "bg-white hover:bg-slate-50 border-gray-200"
+              ? "ring-2 ring-[#87977A] bg-[#F5F6F3] border-[#D6DCD2]"
+              : "bg-white hover:bg-[#FAFAF7] border-gray-200"
           }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Compass size={16} className="text-slate-600" />
-              <span className="text-xs font-bold text-slate-800">Not Yet Demonstrated</span>
+              <Compass size={16} className="text-[#747B73]" />
+              <span className="text-xs font-bold text-[#344536]">Not Yet Demonstrated</span>
             </div>
-            <span className="text-base font-bold text-slate-800">
+            <span className="text-base font-bold text-[#344536]">
               {notYetDemonstratedCount}
             </span>
           </div>
-          <p className="text-[11px] text-slate-600 mt-1.5 leading-snug">
+          <p className="text-[11px] text-[#747B73] mt-1.5 leading-snug">
             No relevant evidence found in your profile; pathway to develop.
           </p>
         </div>
@@ -706,7 +706,7 @@ export default function SkillGapAnalysisSection({
                       ) : isNeedsAssessment ? (
                         <HelpCircle size={16} className="text-[#4B6043]" />
                       ) : (
-                        <Compass size={16} className="text-slate-500" />
+                        <Compass size={16} className="text-[#747B73]" />
                       )}
                     </div>
 
@@ -732,7 +732,7 @@ export default function SkillGapAnalysisSection({
                           ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           : isNeedsAssessment
                           ? "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
-                          : "bg-slate-100 text-slate-700 border-slate-200"
+                          : "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
                       }`}
                     >
                       {isDemonstrated

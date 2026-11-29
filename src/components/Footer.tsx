@@ -48,7 +48,7 @@ export default function Footer() {
             </Link>
             <p
               className="text-sm leading-relaxed max-w-xs"
-              style={{ color: "#747B73" }}
+              style={{ color: "#B8C4B0" }}
             >
               An AI-powered career transition platform built to help military
               veterans find meaningful civilian employment.
@@ -60,7 +60,7 @@ export default function Footer() {
             <div key={col.heading}>
               <p
                 className="text-xs font-semibold uppercase tracking-widest mb-4"
-                style={{ color: "#4B6043" }}
+                style={{ color: "#B8C4B0" }}
               >
                 {col.heading}
               </p>
@@ -70,7 +70,7 @@ export default function Footer() {
                     <Link
                       href={link.href}
                       className="text-sm transition-colors duration-200 hover:text-white"
-                      style={{ color: "#747B73" }}
+                      style={{ color: "#B8C4B0" }}
                     >
                       {link.label}
                     </Link>
@@ -85,7 +85,7 @@ export default function Footer() {
           className="mt-12 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4"
           style={{ borderColor: "#4B6043" }}
         >
-          <p className="text-xs" style={{ color: "#747B73" }}>
+          <p className="text-xs" style={{ color: "#B8C4B0" }}>
             © 2026 SecondMission. All rights reserved.
           </p>
           <div className="flex gap-6">
@@ -95,7 +95,7 @@ export default function Footer() {
                   key={item}
                   href="#"
                   className="text-xs transition-colors duration-200 hover:text-white"
-                  style={{ color: "#747B73" }}
+                  style={{ color: "#B8C4B0" }}
                 >
                   {item}
                 </Link>

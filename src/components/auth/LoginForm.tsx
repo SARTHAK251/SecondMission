@@ -103,7 +103,7 @@ export default function LoginForm() {
             color: "#344536",
           }}
         >
-          <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-green-600" />
+          <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-[#4B6043]" />
           <span className="leading-relaxed">{successMessage}</span>
         </div>
       )}

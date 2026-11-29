@@ -714,7 +714,7 @@ export default function CareerTransitionRoadmapSection({
                         isMilestoneCompleted
                           ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           : isMilestoneInProgress
-                          ? "bg-blue-50 text-blue-800 border-blue-200"
+                          ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           : "bg-gray-100 text-gray-700 border-gray-200"
                       }`}
                     >
@@ -725,7 +725,7 @@ export default function CareerTransitionRoadmapSection({
                         </>
                       ) : isMilestoneInProgress ? (
                         <>
-                          <Clock size={12} className="text-blue-600" />
+                          <Clock size={12} className="text-[#4B6043]" />
                           <span>In Progress ({milestoneDoneCount}/{milestoneTasks.length})</span>
                         </>
                       ) : (
@@ -756,7 +756,7 @@ export default function CareerTransitionRoadmapSection({
                           isDone
                             ? "bg-[#EDF1EA]/20 border-[#D6DCD2]"
                             : isWorking
-                            ? "bg-blue-50/20 border-blue-200"
+                            ? "bg-[#EDF1EA]/20 border-[#D6DCD2]"
                             : "bg-white border-gray-200"
                         }`}
                       >
@@ -774,8 +774,8 @@ export default function CareerTransitionRoadmapSection({
                                   task.priority === "High"
                                     ? "bg-[#F5F6F3] text-[#344536] border-[#B8C4B0]"
                                     : task.priority === "Medium"
-                                    ? "bg-blue-50 text-blue-900 border-blue-200"
-                                    : "bg-slate-100 text-slate-700 border-slate-200"
+                                    ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
+                                    : "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
                                 }`}
                               >
                                 {task.priority} Priority
@@ -848,7 +848,7 @@ export default function CareerTransitionRoadmapSection({
                                     {res.category === "Professional Certification" ? (
                                       <Award size={12} className="text-[#4B6043] shrink-0" />
                                     ) : res.category === "Practical Project" ? (
-                                      <FileCheck size={12} className="text-blue-600 shrink-0" />
+                                      <FileCheck size={12} className="text-[#4B6043] shrink-0" />
                                     ) : (
                                       <BookOpen size={12} className="text-[#344536] shrink-0" />
                                     )}

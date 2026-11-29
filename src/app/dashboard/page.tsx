@@ -178,7 +178,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Welcome back, {fullName}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed" style={{ color: "#87977A" }}>
+          <p className="mt-2 text-sm leading-relaxed" style={{ color: "#E8EAE6" }}>
             {isOnboardingComplete
               ? `Your profile is configured for ${profile?.service_category || "military career transition"}. SecondMission is ready to translate your competencies into civilian roles.`
               : "Your service built critical leadership, operational, and technical competencies. Complete your onboarding to unlock custom career pathways."}
@@ -238,7 +238,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             Account Status
           </p>
           <div className="mt-2 flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#EDF1EA]0" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#4B6043]" />
             <span className="text-lg font-bold" style={{ color: "#344536" }}>
               Active
             </span>

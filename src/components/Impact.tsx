@@ -36,7 +36,7 @@ export default function Impact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
               className="text-xs font-semibold uppercase tracking-widest mb-4"
-              style={{ color: "#4B6043" }}
+              style={{ color: "#B8C4B0" }}
             >
               Our Mission
             </motion.p>
@@ -56,7 +56,7 @@ export default function Impact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.14 }}
               className="text-base leading-relaxed mb-8"
-              style={{ color: "#87977A" }}
+              style={{ color: "#E8EAE6" }}
             >
               Leaving military service is one of the most significant
               transitions a person can make. The skills veterans bring to
@@ -70,7 +70,7 @@ export default function Impact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-base leading-relaxed mb-10"
-              style={{ color: "#87977A" }}
+              style={{ color: "#E8EAE6" }}
             >
               SecondMission exists to change that. By combining AI-driven
               skill analysis, structured career guidance and connections to
@@ -86,7 +86,7 @@ export default function Impact() {
               <Link
                 href="#"
                 className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-opacity duration-200 hover:opacity-90"
-                style={{ backgroundColor: "#4B6043", color: "#344536" }}
+                style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
               >
                 Start Your Journey
                 <ArrowRight size={16} />
@@ -116,7 +116,7 @@ export default function Impact() {
                 >
                   {pillar.title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#87977A" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "#E8EAE6" }}>
                   {pillar.body}
                 </p>
               </motion.div>

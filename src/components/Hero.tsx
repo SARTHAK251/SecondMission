@@ -91,7 +91,7 @@ export default function Hero() {
               animate="visible"
               variants={fadeUp}
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide mb-7"
-              style={{ backgroundColor: "#344536", color: "#4B6043" }}
+              style={{ backgroundColor: "#EDF1EA", color: "#344536" }}
             >
               AI-Powered Career Transition Platform
               <ChevronRight size={12} />
@@ -106,7 +106,7 @@ export default function Hero() {
               style={{ color: "#344536" }}
             >
               Your Service Built Skills.{" "}
-              <span style={{ color: "#4B6043" }}>
+              <span style={{ color: "#B8C4B0" }}>
                 Let&apos;s Build Your Next Mission.
               </span>
             </motion.h1>
@@ -174,7 +174,7 @@ export default function Hero() {
                 { icon: ArrowRightLeft, label: "Career Matching" },
               ].map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-1.5">
-                  <Icon size={13} style={{ color: "#4B6043" }} strokeWidth={2} />
+                  <Icon size={13} style={{ color: "#B8C4B0" }} strokeWidth={2} />
                   <span className="text-xs font-medium" style={{ color: "#747B73" }}>
                     {label}
                   </span>
@@ -226,12 +226,12 @@ function DashboardPreview() {
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#B8C4B0" }} />
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: "#4B6043" }} />
           </div>
-          <span className="text-[10px] font-medium tracking-wide" style={{ color: "#87977A" }}>
+          <span className="text-[10px] font-medium tracking-wide" style={{ color: "#E8EAE6" }}>
             SecondMission — Profile Dashboard
           </span>
           <div
             className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
-            style={{ backgroundColor: "#4B6043", color: "#87977A" }}
+            style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
           >
             Active
           </div>
@@ -246,7 +246,7 @@ function DashboardPreview() {
           >
             <div
               className="h-10 w-10 shrink-0 rounded-full flex items-center justify-center text-sm font-bold"
-              style={{ backgroundColor: "#4B6043", color: "#344536" }}
+              style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
             >
               MJ
             </div>
@@ -254,13 +254,13 @@ function DashboardPreview() {
               <p className="text-white font-semibold text-sm leading-tight">
                 Marcus Johnson
               </p>
-              <p className="text-xs truncate" style={{ color: "#87977A" }}>
+              <p className="text-xs truncate" style={{ color: "#E8EAE6" }}>
                 U.S. Army · Staff Sergeant · 8 Years Service
               </p>
             </div>
             <div
               className="ml-auto shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold"
-              style={{ backgroundColor: "#344536", color: "#87977A" }}
+              style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
             >
               Profile Ready
             </div>
@@ -273,12 +273,12 @@ function DashboardPreview() {
           >
             {/* Section label */}
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "#4B6043" }}>
+              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "#B8C4B0" }}>
                 AI Skill Translation
               </p>
               <span
                 className="text-[9px] font-medium rounded px-1.5 py-0.5"
-                style={{ backgroundColor: "#344536", color: "#87977A" }}
+                style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
               >
                 Illustrative demo data
               </span>
@@ -286,11 +286,11 @@ function DashboardPreview() {
 
             {/* Column headers */}
             <div className="grid grid-cols-[1fr_auto_1fr] gap-2 mb-2 px-1">
-              <span className="text-[10px] font-medium" style={{ color: "#87977A" }}>
+              <span className="text-[10px] font-medium" style={{ color: "#E8EAE6" }}>
                 Military Role
               </span>
               <span className="w-5" />
-              <span className="text-[10px] font-medium text-right" style={{ color: "#87977A" }}>
+              <span className="text-[10px] font-medium text-right" style={{ color: "#E8EAE6" }}>
                 Civilian Equivalent
               </span>
             </div>
@@ -306,12 +306,12 @@ function DashboardPreview() {
                     <ArrowRightLeft
                       size={11}
                       strokeWidth={2}
-                      style={{ color: "#4B6043" }}
+                      style={{ color: "#B8C4B0" }}
                       className="shrink-0"
                     />
                     <span
                       className="text-[11px] font-medium text-right truncate"
-                      style={{ color: "#4B6043" }}
+                      style={{ color: "#B8C4B0" }}
                     >
                       {row.civilian}
                     </span>
@@ -336,7 +336,7 @@ function DashboardPreview() {
                       <span
                         key={tag}
                         className="text-[9px] rounded px-1.5 py-0.5"
-                        style={{ backgroundColor: "#344536", color: "#87977A" }}
+                        style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
                       >
                         {tag}
                       </span>
@@ -353,12 +353,12 @@ function DashboardPreview() {
             style={{ backgroundColor: "#4B6043" }}
           >
             <div className="flex items-center justify-between mb-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "#4B6043" }}>
+              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "#B8C4B0" }}>
                 Career Recommendations
               </p>
               <span
                 className="text-[9px] font-medium rounded px-1.5 py-0.5"
-                style={{ backgroundColor: "#344536", color: "#87977A" }}
+                style={{ backgroundColor: "#B8C4B0", color: "#344536" }}
               >
                 Illustrative demo data
               </span>
@@ -375,13 +375,13 @@ function DashboardPreview() {
                     <p className="text-white text-[11px] font-semibold leading-tight truncate">
                       {card.role}
                     </p>
-                    <p className="text-[10px] mt-0.5" style={{ color: "#87977A" }}>
+                    <p className="text-[10px] mt-0.5" style={{ color: "#E8EAE6" }}>
                       {card.industry} · {card.level}
                     </p>
                   </div>
                   <div
                     className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                    style={{ backgroundColor: "#344536", color: "#4B6043" }}
+                    style={{ backgroundColor: "#EDF1EA", color: "#344536" }}
                   >
                     {card.match}%
                   </div>
@@ -420,7 +420,7 @@ function DashboardPreview() {
         style={{ backgroundColor: "#ffffff", borderColor: "#E8EAE6" }}
       >
         <div className="flex items-center gap-1.5">
-          <Sparkles size={12} style={{ color: "#4B6043" }} />
+          <Sparkles size={12} style={{ color: "#B8C4B0" }} />
           <p className="text-[10px] font-semibold" style={{ color: "#344536" }}>
             AI Analysis Complete
           </p>

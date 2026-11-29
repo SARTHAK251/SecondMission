@@ -334,7 +334,7 @@ export default function CareerRecommendationsSection({
                           isDirectMatch
                             ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                             : isStrongPathway
-                            ? "bg-blue-50 text-blue-800 border-blue-200"
+                            ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                             : "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
                         }`}
                         title="Alignment Score is a measure of profile-to-career alignment, not an employment probability guarantee."
@@ -342,7 +342,7 @@ export default function CareerRecommendationsSection({
                         {isDirectMatch ? (
                           <CheckCircle2 size={14} className="text-[#4B6043]" />
                         ) : isStrongPathway ? (
-                          <TrendingUp size={14} className="text-blue-600" />
+                          <TrendingUp size={14} className="text-[#4B6043]" />
                         ) : (
                           <Compass size={14} className="text-[#4B6043]" />
                         )}

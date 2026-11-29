@@ -120,7 +120,7 @@ export default function Step3Education({
                   }
                   className={`text-xs px-2.5 py-1 rounded-full border transition-all ${
                     isSelected
-                      ? "bg-[#344536] text-[#4B6043] border-[#344536] font-semibold"
+                      ? "bg-[#344536] text-[#B8C4B0] border-[#344536] font-semibold"
                       : "bg-[#FAFAF7] text-[#747B73] border-[#E8EAE6] hover:border-[#344536]"
                   }`}
                 >

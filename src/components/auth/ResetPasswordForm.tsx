@@ -61,7 +61,7 @@ export default function ResetPasswordForm() {
           className="mx-auto h-14 w-14 rounded-full flex items-center justify-center"
           style={{ backgroundColor: "#EDF1EA" }}
         >
-          <CheckCircle2 size={28} className="text-green-600" />
+          <CheckCircle2 size={28} className="text-[#4B6043]" />
         </div>
         <h2 className="text-xl font-bold" style={{ color: "#344536" }}>
           Password Successfully Updated

@@ -281,7 +281,7 @@ export default function JobDiscoverySection({
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                providersStatus?.adzuna?.status === "error" ? "bg-[#F5F6F3]0" : "bg-[#EDF1EA]0"
+                providersStatus?.adzuna?.status === "error" ? "bg-[#87977A]" : "bg-[#4B6043]"
               }`}
             />
             <span>Adzuna</span>
@@ -296,7 +296,7 @@ export default function JobDiscoverySection({
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                providersStatus?.jooble?.status === "error" ? "bg-[#F5F6F3]0" : "bg-[#EDF1EA]0"
+                providersStatus?.jooble?.status === "error" ? "bg-[#87977A]" : "bg-[#4B6043]"
               }`}
             />
             <span>Jooble</span>
@@ -403,13 +403,13 @@ export default function JobDiscoverySection({
       {jobResponse && jobResponse.has_translation === false && (
         <div
           role="status"
-          className="rounded-xl p-3.5 border flex items-start justify-between gap-3 bg-blue-50 border-blue-200 text-blue-950 text-xs shadow-2xs"
+          className="rounded-xl p-3.5 border flex items-start justify-between gap-3 bg-[#EDF1EA] border-[#D6DCD2] text-[#344536] text-xs shadow-2xs"
         >
           <div className="flex items-start gap-2.5">
-            <Sparkles size={16} className="shrink-0 mt-0.5 text-blue-600" />
+            <Sparkles size={16} className="shrink-0 mt-0.5 text-[#4B6043]" />
             <div className="space-y-0.5">
-              <p className="font-semibold text-blue-950">Unlock Profile-Alignment Matching</p>
-              <p className="text-blue-800 leading-relaxed">
+              <p className="font-semibold text-[#344536]">Unlock Profile-Alignment Matching</p>
+              <p className="text-[#344536] leading-relaxed">
                 Translate your military competencies into civilian skills to see personalized alignment percentages, demonstrated skill overlays, and growth areas on every job opening.
               </p>
             </div>
@@ -529,7 +529,7 @@ export default function JobDiscoverySection({
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
                             isAdzuna
-                              ? "bg-blue-50 text-blue-800 border-blue-200"
+                              ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                               : "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           }`}
                         >
@@ -562,7 +562,7 @@ export default function JobDiscoverySection({
                               job.match.score >= 75
                                 ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                                 : job.match.score >= 50
-                                ? "bg-blue-50 text-[#344536] border-blue-200"
+                                ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                                 : job.match.score >= 25
                                 ? "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
                                 : "bg-gray-100 text-gray-700 border-gray-200"
@@ -574,7 +574,7 @@ export default function JobDiscoverySection({
                                 job.match.score >= 75
                                   ? "text-[#4B6043]"
                                   : job.match.score >= 50
-                                  ? "text-blue-600"
+                                  ? "text-[#4B6043]"
                                   : "text-[#4B6043]"
                               }
                             />
