@@ -285,7 +285,7 @@ console.log("--- Running JobDiscoverySection Logic Tests ---");
 {
   function getMatchBadgeStyle(score: number): { styleClass: string; tier: string } {
     if (score >= 75) return { styleClass: "bg-emerald-50 text-emerald-900 border-emerald-200", tier: "High Alignment" };
-    if (score >= 50) return { styleClass: "bg-blue-50 text-[#142B45] border-blue-200", tier: "Moderate Alignment" };
+    if (score >= 50) return { styleClass: "bg-blue-50 text-[#344536] border-blue-200", tier: "Moderate Alignment" };
     if (score >= 25) return { styleClass: "bg-amber-50 text-amber-900 border-amber-200", tier: "Developing Alignment" };
     return { styleClass: "bg-gray-100 text-gray-700 border-gray-200", tier: "Low Alignment" };
   }

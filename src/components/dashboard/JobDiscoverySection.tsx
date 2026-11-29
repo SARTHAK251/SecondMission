@@ -188,24 +188,24 @@ export default function JobDiscoverySection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div
               className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
-              style={{ backgroundColor: "#F5F7FA" }}
+              style={{ backgroundColor: "#FAFAF7" }}
             >
-              <Briefcase size={20} style={{ color: "#456789" }} />
+              <Briefcase size={20} style={{ color: "#747B73" }} />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+                <h2 className="text-base font-bold" style={{ color: "#344536" }}>
                   Civilian Job Discovery
                 </h2>
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                  style={{ backgroundColor: "#F5F7FA", color: "#456789" }}
+                  style={{ backgroundColor: "#FAFAF7", color: "#747B73" }}
                 >
                   <Lock size={10} />
                   Locked
@@ -213,7 +213,7 @@ export default function JobDiscoverySection({
               </div>
               <p
                 className="text-xs leading-relaxed max-w-2xl"
-                style={{ color: "#456789" }}
+                style={{ color: "#747B73" }}
               >
                 Complete your veteran profile to activate verified job searches. We aggregate
                 live opportunities across multiple corporate job engines based on your target
@@ -225,7 +225,7 @@ export default function JobDiscoverySection({
           <Link
             href="/onboarding"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95 shrink-0"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             <span>Complete Onboarding</span>
             <ArrowRight size={14} />
@@ -247,7 +247,7 @@ export default function JobDiscoverySection({
   return (
     <div
       className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-6"
-      style={{ borderColor: "#E8EDF3" }}
+      style={{ borderColor: "#E8EAE6" }}
     >
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-5">
@@ -255,15 +255,15 @@ export default function JobDiscoverySection({
           <div className="flex items-center gap-2.5">
             <div
               className="h-9 w-9 rounded-lg flex items-center justify-center shrink-0"
-              style={{ backgroundColor: "#F5F7FA" }}
+              style={{ backgroundColor: "#FAFAF7" }}
             >
-              <Briefcase size={18} style={{ color: "#142B45" }} />
+              <Briefcase size={18} style={{ color: "#344536" }} />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#142B45]">
+              <h2 className="text-base font-bold text-[#344536]">
                 Civilian Job Discovery
               </h2>
-              <p className="text-xs text-[#456789]">
+              <p className="text-xs text-[#747B73]">
                 Live verified corporate vacancies aggregated across Jooble and Adzuna in India. Job listings open securely on partner portals in a new tab.
               </p>
             </div>
@@ -275,13 +275,13 @@ export default function JobDiscoverySection({
           <span
             className={`px-2.5 py-1 rounded-md font-semibold border flex items-center gap-1.5 ${
               providersStatus?.adzuna?.status === "error"
-                ? "bg-amber-50 text-amber-800 border-amber-200"
-                : "bg-[#F5F7FA] text-[#142B45] border-gray-200"
+                ? "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
+                : "bg-[#FAFAF7] text-[#344536] border-gray-200"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                providersStatus?.adzuna?.status === "error" ? "bg-amber-500" : "bg-emerald-500"
+                providersStatus?.adzuna?.status === "error" ? "bg-[#F5F6F3]0" : "bg-[#EDF1EA]0"
               }`}
             />
             <span>Adzuna</span>
@@ -290,13 +290,13 @@ export default function JobDiscoverySection({
           <span
             className={`px-2.5 py-1 rounded-md font-semibold border flex items-center gap-1.5 ${
               providersStatus?.jooble?.status === "error"
-                ? "bg-amber-50 text-amber-800 border-amber-200"
-                : "bg-[#F5F7FA] text-[#142B45] border-gray-200"
+                ? "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
+                : "bg-[#FAFAF7] text-[#344536] border-gray-200"
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                providersStatus?.jooble?.status === "error" ? "bg-amber-500" : "bg-emerald-500"
+                providersStatus?.jooble?.status === "error" ? "bg-[#F5F6F3]0" : "bg-[#EDF1EA]0"
               }`}
             />
             <span>Jooble</span>
@@ -317,7 +317,7 @@ export default function JobDiscoverySection({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Job title, keywords, or skills..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#142B45] focus:border-transparent bg-white text-gray-900 placeholder:text-gray-400 shadow-2xs"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#344536] focus:border-transparent bg-white text-gray-900 placeholder:text-gray-400 shadow-2xs"
             />
           </div>
 
@@ -331,7 +331,7 @@ export default function JobDiscoverySection({
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="City, State, or India..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#142B45] focus:border-transparent bg-white text-gray-900 placeholder:text-gray-400 shadow-2xs"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#344536] focus:border-transparent bg-white text-gray-900 placeholder:text-gray-400 shadow-2xs"
             />
           </div>
 
@@ -340,7 +340,7 @@ export default function JobDiscoverySection({
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as "all" | "jooble" | "adzuna")}
-              className="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#142B45] focus:border-transparent bg-white text-gray-900 shadow-2xs"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#344536] focus:border-transparent bg-white text-gray-900 shadow-2xs"
             >
               <option value="all">All Providers</option>
               <option value="adzuna">Adzuna Only</option>
@@ -353,7 +353,7 @@ export default function JobDiscoverySection({
             <select
               value={sort}
               onChange={(e) => handleSortChange(e.target.value as "match" | "recent")}
-              className="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#142B45] focus:border-transparent bg-white text-gray-900 shadow-2xs font-medium"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#344536] focus:border-transparent bg-white text-gray-900 shadow-2xs font-medium"
             >
               <option value="match">Sort: Best Match</option>
               <option value="recent">Sort: Recently Updated</option>
@@ -363,10 +363,10 @@ export default function JobDiscoverySection({
 
         {/* Action Buttons Row */}
         <div className="flex items-center justify-between pt-1">
-          <div className="text-[11px] text-[#456789]">
+          <div className="text-[11px] text-[#747B73]">
             {totalCount > 0 && !loading && (
               <span>
-                Found <strong className="text-[#142B45]">{totalCount.toLocaleString()}</strong> vacancies for &ldquo;{searchedQuery}&rdquo;
+                Found <strong className="text-[#344536]">{totalCount.toLocaleString()}</strong> vacancies for &ldquo;{searchedQuery}&rdquo;
               </span>
             )}
           </div>
@@ -376,7 +376,7 @@ export default function JobDiscoverySection({
               type="button"
               onClick={handleClearFilters}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#456789] hover:text-[#142B45] hover:bg-gray-100 transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#747B73] hover:text-[#344536] hover:bg-gray-100 transition-colors cursor-pointer disabled:opacity-60"
             >
               <RotateCcw size={12} />
               <span>Reset</span>
@@ -386,7 +386,7 @@ export default function JobDiscoverySection({
               type="submit"
               disabled={loading}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white transition-opacity hover:opacity-95 shadow-xs cursor-pointer disabled:opacity-60"
-              style={{ backgroundColor: "#142B45" }}
+              style={{ backgroundColor: "#344536" }}
             >
               {loading ? (
                 <Loader2 size={13} className="animate-spin" />
@@ -416,7 +416,7 @@ export default function JobDiscoverySection({
           </div>
           <Link
             href="#skill-translation"
-            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#142B45] hover:opacity-95 shrink-0"
+            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#344536] hover:opacity-95 shrink-0"
           >
             Translate Skills
           </Link>
@@ -427,11 +427,11 @@ export default function JobDiscoverySection({
       {warnings.length > 0 && (
         <div
           role="status"
-          className="rounded-xl p-3.5 border flex items-start gap-2.5 bg-amber-50 border-amber-200 text-amber-900 text-xs shadow-2xs"
+          className="rounded-xl p-3.5 border flex items-start gap-2.5 bg-[#F5F6F3] border-[#D6DCD2] text-[#344536] text-xs shadow-2xs"
         >
-          <AlertTriangle size={16} className="shrink-0 mt-0.5 text-amber-600" />
+          <AlertTriangle size={16} className="shrink-0 mt-0.5 text-[#4B6043]" />
           <div className="space-y-0.5">
-            <p className="font-semibold text-amber-950">Provider Notice</p>
+            <p className="font-semibold text-[#344536]">Provider Notice</p>
             {warnings.map((w, idx) => (
               <p key={idx} className="leading-relaxed">
                 {w}
@@ -467,8 +467,8 @@ export default function JobDiscoverySection({
       {/* Loading State */}
       {loading && (
         <div className="py-12 flex flex-col items-center justify-center text-center space-y-3">
-          <Loader2 className="animate-spin" size={24} style={{ color: "#C5A059" }} />
-          <p className="text-xs font-medium text-[#456789]">
+          <Loader2 className="animate-spin" size={24} style={{ color: "#4B6043" }} />
+          <p className="text-xs font-medium text-[#747B73]">
             Querying corporate job engines in India...
           </p>
         </div>
@@ -476,24 +476,24 @@ export default function JobDiscoverySection({
 
       {/* Empty State */}
       {!loading && !error && jobs.length === 0 && (
-        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#FAFCFF] space-y-3">
+        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#EDF1EA] space-y-3">
           <div
             className="h-12 w-12 rounded-full mx-auto flex items-center justify-center"
-            style={{ backgroundColor: "#F0F4F8" }}
+            style={{ backgroundColor: "#EDF1EA" }}
           >
-            <Search size={20} style={{ color: "#C5A059" }} />
+            <Search size={20} style={{ color: "#4B6043" }} />
           </div>
-          <h3 className="text-sm font-bold text-[#142B45]">
+          <h3 className="text-sm font-bold text-[#344536]">
             No Vacancies Found
           </h3>
-          <p className="text-xs leading-relaxed max-w-md mx-auto text-[#456789]">
+          <p className="text-xs leading-relaxed max-w-md mx-auto text-[#747B73]">
             We could not find active jobs matching &ldquo;{searchedQuery}&rdquo; in {location}.
             Try searching for broader role titles (e.g., &ldquo;Operations&rdquo; or &ldquo;Logistics&rdquo;) or setting the provider filter to &ldquo;All Providers&rdquo;.
           </p>
           <div className="pt-2">
             <button
               onClick={handleClearFilters}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#142B45] hover:opacity-95 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#344536] hover:opacity-95 cursor-pointer shadow-xs"
             >
               <RotateCcw size={12} />
               <span>Reset to Profile Defaults</span>
@@ -515,13 +515,13 @@ export default function JobDiscoverySection({
                 <div
                   key={job.id}
                   className="bg-white rounded-xl p-4 sm:p-5 border transition-all hover:shadow-xs space-y-3"
-                  style={{ borderColor: "#E8EDF3" }}
+                  style={{ borderColor: "#E8EAE6" }}
                 >
                   {/* Top Line: Title & Apply CTA */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm sm:text-base font-bold text-[#142B45]">
+                        <h3 className="text-sm sm:text-base font-bold text-[#344536]">
                           {job.title}
                         </h3>
 
@@ -530,7 +530,7 @@ export default function JobDiscoverySection({
                           className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
                             isAdzuna
                               ? "bg-blue-50 text-blue-800 border-blue-200"
-                              : "bg-emerald-50 text-emerald-800 border-emerald-200"
+                              : "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           }`}
                         >
                           {isAdzuna ? "Adzuna" : "Jooble"}
@@ -538,7 +538,7 @@ export default function JobDiscoverySection({
                       </div>
 
                       {/* Company & Location Row */}
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#456789]">
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#747B73]">
                         <span className="flex items-center gap-1 font-medium text-gray-800">
                           <Building2 size={13} className="shrink-0 text-gray-400" />
                           <span>{job.company}</span>
@@ -560,11 +560,11 @@ export default function JobDiscoverySection({
                           <span
                             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold border ${
                               job.match.score >= 75
-                                ? "bg-emerald-50 text-emerald-900 border-emerald-200"
+                                ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                                 : job.match.score >= 50
-                                ? "bg-blue-50 text-[#142B45] border-blue-200"
+                                ? "bg-blue-50 text-[#344536] border-blue-200"
                                 : job.match.score >= 25
-                                ? "bg-amber-50 text-amber-900 border-amber-200"
+                                ? "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
                                 : "bg-gray-100 text-gray-700 border-gray-200"
                             }`}
                           >
@@ -572,10 +572,10 @@ export default function JobDiscoverySection({
                               size={12}
                               className={
                                 job.match.score >= 75
-                                  ? "text-emerald-600"
+                                  ? "text-[#4B6043]"
                                   : job.match.score >= 50
                                   ? "text-blue-600"
-                                  : "text-amber-600"
+                                  : "text-[#4B6043]"
                               }
                             />
                             <span>{job.match.score}% Match</span>
@@ -600,7 +600,7 @@ export default function JobDiscoverySection({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white transition-opacity hover:opacity-95 shadow-xs shrink-0"
-                        style={{ backgroundColor: "#142B45" }}
+                        style={{ backgroundColor: "#344536" }}
                       >
                         <span>{getJobActionLabel(job.provider)}</span>
                         <ExternalLink size={12} />
@@ -617,10 +617,10 @@ export default function JobDiscoverySection({
 
                   {/* Jooble External Portal Notice & Cloudflare Block Fallback */}
                   {job.provider === "jooble" && (
-                    <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
-                      <AlertTriangle size={13} className="shrink-0 mt-0.5 text-amber-600" />
+                    <div className="flex items-start gap-2 p-2.5 rounded-lg bg-[#F5F6F3]/70 border border-[#D6DCD2]/80 text-[11px] text-[#344536] leading-relaxed">
+                      <AlertTriangle size={13} className="shrink-0 mt-0.5 text-[#4B6043]" />
                       <div>
-                        <span className="font-semibold text-amber-950">External Link Notice: </span>
+                        <span className="font-semibold text-[#344536]">External Link Notice: </span>
                         <span>
                           Opens this listing on Jooble. If Jooble&apos;s Cloudflare check displays &ldquo;Sorry, you have been blocked&rdquo;, open the link in a standard browser tab or search for &ldquo;{job.title}&rdquo; directly on{" "}
                         </span>
@@ -628,7 +628,7 @@ export default function JobDiscoverySection({
                           href="https://jooble.org"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold underline text-amber-950 hover:text-amber-800"
+                          className="font-bold underline text-[#344536] hover:text-[#344536]"
                         >
                           jooble.org
                         </a>.
@@ -642,19 +642,19 @@ export default function JobDiscoverySection({
                       <button
                         type="button"
                         onClick={() => toggleJobExpand(job.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#142B45] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#344536] hover:underline cursor-pointer"
                       >
                         {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                         <span>
                           {isExpanded ? "Hide Skill Alignment Details" : "View Skill Alignment Details"}
                         </span>
-                        <span className="text-[11px] text-[#456789] font-normal">
+                        <span className="text-[11px] text-[#747B73] font-normal">
                           ({job.match.matched_skills.length} demonstrated, {job.match.needs_assessment_skills.length} to assess)
                         </span>
                       </button>
 
                       {isExpanded && (
-                        <div className="mt-2.5 p-4 rounded-xl bg-[#F8FAFC] border border-gray-200 space-y-3 text-xs">
+                        <div className="mt-2.5 p-4 rounded-xl bg-[#FAFAF7] border border-gray-200 space-y-3 text-xs">
                           <p className="text-gray-800 leading-relaxed font-medium">
                             {job.match.summary}
                           </p>
@@ -662,8 +662,8 @@ export default function JobDiscoverySection({
                           {/* Demonstrated Skills */}
                           {job.match.matched_skills.length > 0 && (
                             <div className="space-y-1.5">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-                                <CheckCircle2 size={13} className="text-emerald-600" />
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#344536] flex items-center gap-1.5">
+                                <CheckCircle2 size={13} className="text-[#4B6043]" />
                                 Demonstrated Skills ({job.match.matched_skills.length})
                               </span>
                               <div className="flex flex-wrap gap-1.5">
@@ -672,11 +672,11 @@ export default function JobDiscoverySection({
                                   .map((r, idx) => (
                                     <div
                                       key={idx}
-                                      className="px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-950 text-[11px]"
+                                      className="px-2.5 py-1 rounded-md bg-[#EDF1EA] border border-[#D6DCD2] text-[#344536] text-[11px]"
                                     >
                                       <span className="font-semibold">{r.requirement}</span>
                                       {r.evidence_quote && (
-                                        <span className="block text-[10px] text-emerald-700 italic mt-0.5">
+                                        <span className="block text-[10px] text-[#4B6043] italic mt-0.5">
                                           &ldquo;{r.evidence_quote}&rdquo;
                                         </span>
                                       )}
@@ -689,8 +689,8 @@ export default function JobDiscoverySection({
                           {/* Needs Assessment Skills */}
                           {job.match.needs_assessment_skills.length > 0 && (
                             <div className="space-y-1.5">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
-                                <AlertCircle size={13} className="text-amber-600" />
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-[#344536] flex items-center gap-1.5">
+                                <AlertCircle size={13} className="text-[#4B6043]" />
                                 Needs Assessment ({job.match.needs_assessment_skills.length})
                               </span>
                               <div className="flex flex-wrap gap-1.5">
@@ -699,10 +699,10 @@ export default function JobDiscoverySection({
                                   .map((r, idx) => (
                                     <div
                                       key={idx}
-                                      className="px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-950 text-[11px]"
+                                      className="px-2.5 py-1 rounded-md bg-[#F5F6F3] border border-[#D6DCD2] text-[#344536] text-[11px]"
                                     >
                                       <span className="font-semibold">{r.requirement}</span>
-                                      <span className="block text-[10px] text-amber-800 mt-0.5">
+                                      <span className="block text-[10px] text-[#344536] mt-0.5">
                                         {r.explanation}
                                       </span>
                                     </div>
@@ -748,7 +748,7 @@ export default function JobDiscoverySection({
                     <div className="flex flex-wrap items-center gap-3">
                       {/* Salary */}
                       {job.salary && (
-                        <span className="font-bold text-[#142B45] bg-[#F5F7FA] px-2 py-0.5 rounded border border-gray-200">
+                        <span className="font-bold text-[#344536] bg-[#FAFAF7] px-2 py-0.5 rounded border border-gray-200">
                           {job.salary}
                         </span>
                       )}
@@ -771,13 +771,13 @@ export default function JobDiscoverySection({
 
                     {/* Required Adzuna Attribution Badge & Link */}
                     {job.attribution?.requires_badge && (
-                      <div className="flex items-center gap-1 text-[11px] text-[#456789]">
+                      <div className="flex items-center gap-1 text-[11px] text-[#747B73]">
                         <span>Powered by</span>
                         <a
                           href={job.attribution.url || "https://www.adzuna.com"}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-[#142B45] hover:underline inline-flex items-center gap-1"
+                          className="font-bold text-[#344536] hover:underline inline-flex items-center gap-1"
                         >
                           <span>{job.attribution.text || "Jobs by Adzuna"}</span>
                           <ExternalLink size={10} />
@@ -792,8 +792,8 @@ export default function JobDiscoverySection({
 
           {/* Pagination Controls */}
           <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
-            <span className="text-xs text-[#456789]">
-              Page <strong className="text-[#142B45]">{page}</strong> of <strong className="text-[#142B45]">{totalPages}</strong>
+            <span className="text-xs text-[#747B73]">
+              Page <strong className="text-[#344536]">{page}</strong> of <strong className="text-[#344536]">{totalPages}</strong>
             </span>
 
             <div className="flex items-center gap-2">
@@ -801,7 +801,7 @@ export default function JobDiscoverySection({
                 type="button"
                 onClick={() => handlePageChange(page - 1)}
                 disabled={!hasPrevPage || loading}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-2xs"
               >
                 <ChevronLeft size={13} />
                 <span>Previous</span>
@@ -811,7 +811,7 @@ export default function JobDiscoverySection({
                 type="button"
                 onClick={() => handlePageChange(page + 1)}
                 disabled={!hasNextPage || loading}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-2xs"
               >
                 <span>Next</span>
                 <ChevronRight size={13} />

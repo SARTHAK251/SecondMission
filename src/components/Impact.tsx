@@ -24,7 +24,7 @@ export default function Impact() {
     <section
       id="impact"
       className="py-24"
-      style={{ backgroundColor: "#142B45" }}
+      style={{ backgroundColor: "#344536" }}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
@@ -36,7 +36,7 @@ export default function Impact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
               className="text-xs font-semibold uppercase tracking-widest mb-4"
-              style={{ color: "#C5A059" }}
+              style={{ color: "#4B6043" }}
             >
               Our Mission
             </motion.p>
@@ -56,7 +56,7 @@ export default function Impact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.14 }}
               className="text-base leading-relaxed mb-8"
-              style={{ color: "#8dafc7" }}
+              style={{ color: "#87977A" }}
             >
               Leaving military service is one of the most significant
               transitions a person can make. The skills veterans bring to
@@ -70,7 +70,7 @@ export default function Impact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-base leading-relaxed mb-10"
-              style={{ color: "#8dafc7" }}
+              style={{ color: "#87977A" }}
             >
               SecondMission exists to change that. By combining AI-driven
               skill analysis, structured career guidance and connections to
@@ -86,7 +86,7 @@ export default function Impact() {
               <Link
                 href="#"
                 className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-opacity duration-200 hover:opacity-90"
-                style={{ backgroundColor: "#C5A059", color: "#142B45" }}
+                style={{ backgroundColor: "#4B6043", color: "#344536" }}
               >
                 Start Your Journey
                 <ArrowRight size={16} />
@@ -104,11 +104,11 @@ export default function Impact() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="rounded-2xl p-6 border"
-                style={{ borderColor: "#1e3f61", backgroundColor: "#1a3450" }}
+                style={{ borderColor: "#4B6043", backgroundColor: "#4B6043" }}
               >
                 <div
                   className="h-0.5 w-8 rounded-full mb-4"
-                  style={{ backgroundColor: "#C5A059" }}
+                  style={{ backgroundColor: "#4B6043" }}
                 />
                 <h3
                   className="text-base font-semibold mb-2"
@@ -116,7 +116,7 @@ export default function Impact() {
                 >
                   {pillar.title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#8dafc7" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "#87977A" }}>
                   {pillar.body}
                 </p>
               </motion.div>

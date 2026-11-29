@@ -80,11 +80,11 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       {onboardingJustCompleted && (
         <div
           role="status"
-          className="rounded-xl p-4 border flex items-start gap-3 bg-emerald-50 border-emerald-200 text-emerald-900 shadow-xs"
+          className="rounded-xl p-4 border flex items-start gap-3 bg-[#EDF1EA] border-[#D6DCD2] text-[#344536] shadow-xs"
         >
-          <CheckCircle2 size={20} className="shrink-0 mt-0.5 text-emerald-600" />
+          <CheckCircle2 size={20} className="shrink-0 mt-0.5 text-[#4B6043]" />
           <div className="text-xs leading-relaxed">
-            <p className="font-bold text-sm text-emerald-950 mb-0.5">
+            <p className="font-bold text-sm text-[#344536] mb-0.5">
               Mission Onboarding Complete!
             </p>
             <p>
@@ -101,15 +101,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           role="status"
           className="rounded-xl p-5 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs"
           style={{
-            backgroundColor: "#FFFBEB",
-            borderColor: "#FDE68A",
-            color: "#92400E",
+            backgroundColor: "#F5F6F3",
+            borderColor: "#D6DCD2",
+            color: "#344536",
           }}
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle size={20} className="shrink-0 mt-0.5 text-amber-600" />
+            <AlertTriangle size={20} className="shrink-0 mt-0.5 text-[#4B6043]" />
             <div className="text-xs leading-relaxed">
-              <p className="font-bold text-sm text-amber-950 mb-0.5">
+              <p className="font-bold text-sm text-[#344536] mb-0.5">
                 Complete Your Veteran Onboarding
               </p>
               <p>
@@ -121,7 +121,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <Link
             href="/onboarding"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95 shrink-0"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             <span>Start Onboarding</span>
             <ArrowRight size={14} />
@@ -135,12 +135,12 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           role="status"
           className="rounded-xl p-4 border flex items-start gap-3"
           style={{
-            backgroundColor: "#FEFCE8",
-            borderColor: "#FEF08A",
-            color: "#854D0E",
+            backgroundColor: "#F5F6F3",
+            borderColor: "#D6DCD2",
+            color: "#344536",
           }}
         >
-          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-yellow-600" />
+          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-[#4B6043]" />
           <div className="text-xs leading-relaxed">
             <p className="font-semibold text-sm mb-0.5">Email Verification Pending</p>
             <p>
@@ -154,20 +154,20 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       {/* Hero Welcome Banner */}
       <div
         className="rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-sm"
-        style={{ backgroundColor: "#142B45" }}
+        style={{ backgroundColor: "#344536" }}
       >
         <div className="relative z-10 max-w-2xl">
           <div className="flex items-center gap-2 mb-4">
             <div
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
-              style={{ backgroundColor: "#1A3450", color: "#C5A059" }}
+              style={{ backgroundColor: "#EDF1EA", color: "#344536" }}
             >
               <ShieldCheck size={14} />
               <span>Mission Control</span>
             </div>
             {isOnboardingComplete && (
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-800"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-[#344536]/80 text-[#B8C4B0] border border-[#4B6043]"
               >
                 <CheckCircle2 size={12} />
                 Profile Active
@@ -178,7 +178,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             Welcome back, {fullName}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed" style={{ color: "#8DAFC7" }}>
+          <p className="mt-2 text-sm leading-relaxed" style={{ color: "#87977A" }}>
             {isOnboardingComplete
               ? `Your profile is configured for ${profile?.service_category || "military career transition"}. SecondMission is ready to translate your competencies into civilian roles.`
               : "Your service built critical leadership, operational, and technical competencies. Complete your onboarding to unlock custom career pathways."}
@@ -190,7 +190,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                 <Link
                   href="/onboarding?edit=true"
                   className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold text-white border transition-colors hover:bg-white/10"
-                  style={{ borderColor: "#456789" }}
+                  style={{ borderColor: "#747B73" }}
                 >
                   <Edit2 size={13} />
                   Edit Onboarding Profile
@@ -198,7 +198,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                 <Link
                   href="#skill-translation"
                   className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: "#C5A059" }}
+                  style={{ backgroundColor: "#4B6043" }}
                 >
                   <Sparkles size={13} />
                   Explore AI Skill Translation
@@ -208,7 +208,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               <Link
                 href="/onboarding"
                 className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
-                style={{ backgroundColor: "#C5A059" }}
+                style={{ backgroundColor: "#4B6043" }}
               >
                 Complete Onboarding
                 <ArrowRight size={14} />
@@ -222,7 +222,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           className="absolute right-0 bottom-0 top-0 w-1/3 opacity-10 pointer-events-none hidden lg:block"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 100% 50%, #C5A059 0%, transparent 70%)",
+              "radial-gradient(circle at 100% 50%, #4B6043 0%, transparent 70%)",
           }}
         />
       </div>
@@ -232,18 +232,18 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {/* Account Status */}
         <div
           className="bg-white p-5 rounded-xl border shadow-xs"
-          style={{ borderColor: "#E8EDF3" }}
+          style={{ borderColor: "#E8EAE6" }}
         >
-          <p className="text-xs font-medium" style={{ color: "#456789" }}>
+          <p className="text-xs font-medium" style={{ color: "#747B73" }}>
             Account Status
           </p>
           <div className="mt-2 flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            <span className="text-lg font-bold" style={{ color: "#142B45" }}>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#EDF1EA]0" />
+            <span className="text-lg font-bold" style={{ color: "#344536" }}>
               Active
             </span>
           </div>
-          <p className="mt-1 text-[11px]" style={{ color: "#456789" }}>
+          <p className="mt-1 text-[11px]" style={{ color: "#747B73" }}>
             Authenticated via Supabase
           </p>
         </div>
@@ -251,17 +251,17 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {/* Onboarding Status */}
         <div
           className="bg-white p-5 rounded-xl border shadow-xs"
-          style={{ borderColor: "#E8EDF3" }}
+          style={{ borderColor: "#E8EAE6" }}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium" style={{ color: "#456789" }}>
+            <p className="text-xs font-medium" style={{ color: "#747B73" }}>
               Veteran Profile
             </p>
             {isOnboardingComplete && (
               <Link
                 href="/onboarding?edit=true"
                 className="text-[11px] font-semibold hover:underline"
-                style={{ color: "#456789" }}
+                style={{ color: "#747B73" }}
               >
                 Edit
               </Link>
@@ -270,17 +270,17 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <div className="mt-2 flex items-center gap-2">
             {isOnboardingComplete ? (
               <>
-                <CheckCircle2 size={16} className="text-emerald-500" />
-                <span className="text-lg font-bold text-emerald-600">Complete</span>
+                <CheckCircle2 size={16} className="text-[#4B6043]" />
+                <span className="text-lg font-bold text-[#4B6043]">Complete</span>
               </>
             ) : (
               <>
-                <AlertTriangle size={16} className="text-amber-500" />
-                <span className="text-lg font-bold text-amber-600">Pending</span>
+                <AlertTriangle size={16} className="text-[#4B6043]" />
+                <span className="text-lg font-bold text-[#4B6043]">Pending</span>
               </>
             )}
           </div>
-          <p className="mt-1 text-[11px] truncate" style={{ color: "#456789" }}>
+          <p className="mt-1 text-[11px] truncate" style={{ color: "#747B73" }}>
             {isOnboardingComplete
               ? `${profile?.years_of_service || 0} yrs service documented`
               : "Action required to unlock AI tools"}
@@ -290,29 +290,29 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {/* Skill Translation */}
         <div
           className="bg-white p-5 rounded-xl border shadow-xs"
-          style={{ borderColor: "#E8EDF3" }}
+          style={{ borderColor: "#E8EAE6" }}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium" style={{ color: "#456789" }}>
+            <p className="text-xs font-medium" style={{ color: "#747B73" }}>
               Skill Translation
             </p>
             {isOnboardingComplete && (
               <Link
                 href="#skill-translation"
                 className="text-[11px] font-semibold hover:underline"
-                style={{ color: "#456789" }}
+                style={{ color: "#747B73" }}
               >
                 View
               </Link>
             )}
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <BrainCircuit size={16} style={{ color: "#C5A059" }} />
-            <span className="text-lg font-bold" style={{ color: "#142B45" }}>
+            <BrainCircuit size={16} style={{ color: "#4B6043" }} />
+            <span className="text-lg font-bold" style={{ color: "#344536" }}>
               {isOnboardingComplete ? "Ready to Map" : "Awaiting Info"}
             </span>
           </div>
-          <p className="mt-1 text-[11px] truncate" style={{ color: "#456789" }}>
+          <p className="mt-1 text-[11px] truncate" style={{ color: "#747B73" }}>
             {isOnboardingComplete
               ? profile?.service_category || "Service data loaded"
               : "Profile awaiting service data"}
@@ -322,18 +322,18 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         {/* Member Since */}
         <div
           className="bg-white p-5 rounded-xl border shadow-xs"
-          style={{ borderColor: "#E8EDF3" }}
+          style={{ borderColor: "#E8EAE6" }}
         >
-          <p className="text-xs font-medium" style={{ color: "#456789" }}>
+          <p className="text-xs font-medium" style={{ color: "#747B73" }}>
             Member Since
           </p>
           <div className="mt-2 flex items-center gap-2">
-            <Calendar size={16} style={{ color: "#456789" }} />
-            <span className="text-lg font-bold" style={{ color: "#142B45" }}>
+            <Calendar size={16} style={{ color: "#747B73" }} />
+            <span className="text-lg font-bold" style={{ color: "#344536" }}>
               {memberSince}
             </span>
           </div>
-          <p className="mt-1 text-[11px]" style={{ color: "#456789" }}>
+          <p className="mt-1 text-[11px]" style={{ color: "#747B73" }}>
             SecondMission Veteran Community
           </p>
         </div>
@@ -343,16 +343,16 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       {isOnboardingComplete && profile && (
         <div
           className="bg-white rounded-2xl p-6 border shadow-xs space-y-4"
-          style={{ borderColor: "#E8EDF3" }}
+          style={{ borderColor: "#E8EAE6" }}
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "#142B45" }}>
+            <h2 className="text-sm font-bold uppercase tracking-wider" style={{ color: "#344536" }}>
               Transition Profile Snapshot
             </h2>
             <Link
               href="/onboarding?edit=true"
               className="inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-              style={{ color: "#456789" }}
+              style={{ color: "#747B73" }}
             >
               <Edit2 size={12} />
               Edit Profile
@@ -360,7 +360,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="bg-[#F5F7FA] p-3.5 rounded-xl">
+            <div className="bg-[#FAFAF7] p-3.5 rounded-xl">
               <span className="text-gray-400 block text-[11px] mb-1">Target Roles</span>
               <div className="flex flex-wrap gap-1">
                 {profile.preferred_roles && profile.preferred_roles.length > 0 ? (
@@ -378,14 +378,14 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               </div>
             </div>
 
-            <div className="bg-[#F5F7FA] p-3.5 rounded-xl">
+            <div className="bg-[#FAFAF7] p-3.5 rounded-xl">
               <span className="text-gray-400 block text-[11px] mb-1">Target Industries</span>
               <div className="flex flex-wrap gap-1">
                 {profile.preferred_industries && profile.preferred_industries.length > 0 ? (
                   profile.preferred_industries.map((ind) => (
                     <span
                       key={ind}
-                      className="px-2 py-0.5 rounded-md bg-[#142B45] text-white font-medium text-[11px]"
+                      className="px-2 py-0.5 rounded-md bg-[#344536] text-white font-medium text-[11px]"
                     >
                       {ind}
                     </span>
@@ -396,7 +396,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               </div>
             </div>
 
-            <div className="bg-[#F5F7FA] p-3.5 rounded-xl">
+            <div className="bg-[#FAFAF7] p-3.5 rounded-xl">
               <span className="text-gray-400 block text-[11px] mb-1">Target Location</span>
               <p className="font-semibold text-gray-800">
                 {profile.preferred_location || "Open / Remote"}
@@ -444,7 +444,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
       {/* Core Mission Modules */}
       <div>
-        <h2 className="text-lg font-bold mb-4" style={{ color: "#142B45" }}>
+        <h2 className="text-lg font-bold mb-4" style={{ color: "#344536" }}>
           Transition Modules
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
@@ -490,27 +490,27 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               <div
                 key={item.title}
                 className="bg-white rounded-xl p-5 border flex flex-col justify-between transition-all hover:shadow-md"
-                style={{ borderColor: "#E8EDF3" }}
+                style={{ borderColor: "#E8EAE6" }}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <div
                       className="h-10 w-10 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: "#F5F7FA" }}
+                      style={{ backgroundColor: "#FAFAF7" }}
                     >
-                      <Icon size={20} style={{ color: "#142B45" }} />
+                      <Icon size={20} style={{ color: "#344536" }} />
                     </div>
                     <span
                       className="text-[10px] font-semibold uppercase tracking-wider rounded px-2 py-0.5"
-                      style={{ backgroundColor: "#F5F7FA", color: "#C5A059" }}
+                      style={{ backgroundColor: "#FAFAF7", color: "#4B6043" }}
                     >
                       {item.status}
                     </span>
                   </div>
-                  <h3 className="text-sm font-semibold mb-1.5" style={{ color: "#142B45" }}>
+                  <h3 className="text-sm font-semibold mb-1.5" style={{ color: "#344536" }}>
                     {item.title}
                   </h3>
-                  <p className="text-xs leading-relaxed" style={{ color: "#456789" }}>
+                  <p className="text-xs leading-relaxed" style={{ color: "#747B73" }}>
                     {item.desc}
                   </p>
                 </div>
@@ -519,7 +519,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                   <Link
                     href={item.href}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline"
-                    style={{ color: "#142B45" }}
+                    style={{ color: "#344536" }}
                   >
                     Launch Module
                     <ArrowRight size={12} />
@@ -534,17 +534,17 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       {/* Account Details */}
       <div
         className="bg-white rounded-2xl p-6 border shadow-xs"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
-        <h2 className="text-sm font-bold uppercase tracking-wider mb-4" style={{ color: "#142B45" }}>
+        <h2 className="text-sm font-bold uppercase tracking-wider mb-4" style={{ color: "#344536" }}>
           Security & Account Overview
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
           <div className="flex items-start gap-3">
-            <Mail size={16} className="shrink-0 mt-0.5" style={{ color: "#456789" }} />
+            <Mail size={16} className="shrink-0 mt-0.5" style={{ color: "#747B73" }} />
             <div>
-              <p className="font-semibold" style={{ color: "#142B45" }}>
+              <p className="font-semibold" style={{ color: "#344536" }}>
                 Primary Email
               </p>
               <p className="text-gray-600 mt-0.5">{user.email}</p>
@@ -555,9 +555,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           </div>
 
           <div className="flex items-start gap-3">
-            <UserCheck size={16} className="shrink-0 mt-0.5" style={{ color: "#456789" }} />
+            <UserCheck size={16} className="shrink-0 mt-0.5" style={{ color: "#747B73" }} />
             <div>
-              <p className="font-semibold" style={{ color: "#142B45" }}>
+              <p className="font-semibold" style={{ color: "#344536" }}>
                 Authentication Provider
               </p>
               <p className="text-gray-600 mt-0.5 capitalize">
@@ -568,9 +568,9 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           </div>
 
           <div className="flex items-start gap-3">
-            <ShieldCheck size={16} className="shrink-0 mt-0.5" style={{ color: "#456789" }} />
+            <ShieldCheck size={16} className="shrink-0 mt-0.5" style={{ color: "#747B73" }} />
             <div>
-              <p className="font-semibold" style={{ color: "#142B45" }}>
+              <p className="font-semibold" style={{ color: "#344536" }}>
                 User Identifier
               </p>
               <p className="text-gray-600 font-mono text-[11px] mt-0.5 truncate max-w-[200px]">

@@ -32,7 +32,7 @@ const NAV_COLS = [
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: "#0f2135" }}>
+    <footer style={{ backgroundColor: "#344536" }}>
       <div className="mx-auto max-w-7xl px-6 lg:px-8 py-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand column */}
@@ -43,12 +43,12 @@ export default function Footer() {
                 style={{ color: "#ffffff" }}
               >
                 Second
-                <span style={{ color: "#C5A059" }}>Mission</span>
+                <span style={{ color: "#B8C4B0" }}>Mission</span>
               </span>
             </Link>
             <p
               className="text-sm leading-relaxed max-w-xs"
-              style={{ color: "#6b8fa8" }}
+              style={{ color: "#747B73" }}
             >
               An AI-powered career transition platform built to help military
               veterans find meaningful civilian employment.
@@ -60,7 +60,7 @@ export default function Footer() {
             <div key={col.heading}>
               <p
                 className="text-xs font-semibold uppercase tracking-widest mb-4"
-                style={{ color: "#C5A059" }}
+                style={{ color: "#4B6043" }}
               >
                 {col.heading}
               </p>
@@ -70,7 +70,7 @@ export default function Footer() {
                     <Link
                       href={link.href}
                       className="text-sm transition-colors duration-200 hover:text-white"
-                      style={{ color: "#6b8fa8" }}
+                      style={{ color: "#747B73" }}
                     >
                       {link.label}
                     </Link>
@@ -83,9 +83,9 @@ export default function Footer() {
 
         <div
           className="mt-12 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4"
-          style={{ borderColor: "#1e3f61" }}
+          style={{ borderColor: "#4B6043" }}
         >
-          <p className="text-xs" style={{ color: "#6b8fa8" }}>
+          <p className="text-xs" style={{ color: "#747B73" }}>
             © 2026 SecondMission. All rights reserved.
           </p>
           <div className="flex gap-6">
@@ -95,7 +95,7 @@ export default function Footer() {
                   key={item}
                   href="#"
                   className="text-xs transition-colors duration-200 hover:text-white"
-                  style={{ color: "#6b8fa8" }}
+                  style={{ color: "#747B73" }}
                 >
                   {item}
                 </Link>

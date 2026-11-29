@@ -54,28 +54,28 @@ export default function ForgotPasswordForm() {
       <div className="text-center py-4 space-y-4">
         <div
           className="mx-auto h-14 w-14 rounded-full flex items-center justify-center"
-          style={{ backgroundColor: "#F5F7FA" }}
+          style={{ backgroundColor: "#FAFAF7" }}
         >
-          <MailCheck size={28} style={{ color: "#C5A059" }} />
+          <MailCheck size={28} style={{ color: "#4B6043" }} />
         </div>
-        <h2 className="text-xl font-bold" style={{ color: "#142B45" }}>
+        <h2 className="text-xl font-bold" style={{ color: "#344536" }}>
           Password Reset Email Sent
         </h2>
-        <p className="text-sm leading-relaxed" style={{ color: "#456789" }}>
+        <p className="text-sm leading-relaxed" style={{ color: "#747B73" }}>
           If an account exists for{" "}
-          <strong className="text-sm font-semibold" style={{ color: "#142B45" }}>
+          <strong className="text-sm font-semibold" style={{ color: "#344536" }}>
             {sentToEmail}
           </strong>
           , you will receive a secure password reset link shortly.
         </p>
-        <p className="text-xs leading-relaxed max-w-sm mx-auto" style={{ color: "#456789" }}>
+        <p className="text-xs leading-relaxed max-w-sm mx-auto" style={{ color: "#747B73" }}>
           Please check your inbox (and spam folder) and click the link to create your new password.
         </p>
         <div className="pt-4 border-t border-gray-100 flex flex-col gap-2.5">
           <Link
             href="/login"
             className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             <ArrowLeft size={16} />
             Back to Sign In
@@ -84,7 +84,7 @@ export default function ForgotPasswordForm() {
             type="button"
             onClick={() => setSubmitted(false)}
             className="text-xs font-medium hover:underline transition-colors"
-            style={{ color: "#456789" }}
+            style={{ color: "#747B73" }}
           >
             Didn&apos;t receive an email? Try again
           </button>
@@ -101,9 +101,9 @@ export default function ForgotPasswordForm() {
           role="alert"
           className="rounded-lg p-3 text-xs flex items-start gap-2.5 border"
           style={{
-            backgroundColor: "#FEF2F2",
-            borderColor: "#FCA5A5",
-            color: "#991B1B",
+            backgroundColor: "#F5F6F3",
+            borderColor: "#C9CEC6",
+            color: "#344536",
           }}
         >
           <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
@@ -116,7 +116,7 @@ export default function ForgotPasswordForm() {
         <label
           htmlFor="email"
           className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-          style={{ color: "#142B45" }}
+          style={{ color: "#344536" }}
         >
           Account Email Address
         </label>
@@ -132,12 +132,12 @@ export default function ForgotPasswordForm() {
           placeholder="name@example.com"
           className="w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
           style={{
-            borderColor: "#DCE4EF",
-            color: "#202B38",
+            borderColor: "#E8EAE6",
+            color: "#252A25",
             backgroundColor: "#FFFFFF",
           }}
         />
-        <p className="mt-1.5 text-xs" style={{ color: "#456789" }}>
+        <p className="mt-1.5 text-xs" style={{ color: "#747B73" }}>
           We will send a one-time verification link to reset your password.
         </p>
       </div>
@@ -148,7 +148,7 @@ export default function ForgotPasswordForm() {
         disabled={loading}
         className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold text-white transition-all shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{
-          backgroundColor: "#142B45",
+          backgroundColor: "#344536",
         }}
       >
         {loading ? (
@@ -165,7 +165,7 @@ export default function ForgotPasswordForm() {
         <Link
           href="/login"
           className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline transition-colors"
-          style={{ color: "#456789" }}
+          style={{ color: "#747B73" }}
         >
           <ArrowLeft size={13} />
           Return to Sign In

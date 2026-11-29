@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Home"},{"path":"/login","title":"Sign In"},{"path":"/register","title":"Create Account"},{"path":"/forgot-password","title":"Forgot Password"},{"path":"/reset-password","title":"Set New Password"},{"path":"/dashboard","title":"Dashboard"},{"path":"/onboarding","title":"Onboarding"}]}

@@ -352,11 +352,11 @@ export default function OnboardingWizard({
         <div>
           <span
             className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md"
-            style={{ backgroundColor: "#142B45", color: "#C5A059" }}
+            style={{ backgroundColor: "#344536", color: "#4B6043" }}
           >
             {isEditMode ? "Profile Management" : "Veteran Onboarding"}
           </span>
-          <h1 className="text-2xl font-bold tracking-tight mt-1" style={{ color: "#142B45" }}>
+          <h1 className="text-2xl font-bold tracking-tight mt-1" style={{ color: "#344536" }}>
             {isEditMode ? "Update Transition Profile" : "Build Your Transition Profile"}
           </h1>
         </div>
@@ -368,9 +368,9 @@ export default function OnboardingWizard({
           disabled={isBusy}
           className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg border transition-colors hover:bg-white self-start sm:self-auto disabled:opacity-60"
           style={{
-            borderColor: "#DCE4EF",
+            borderColor: "#E8EAE6",
             backgroundColor: "#FFFFFF",
-            color: "#142B45",
+            color: "#344536",
           }}
         >
           {isSavingDraft ? (
@@ -397,12 +397,12 @@ export default function OnboardingWizard({
           role="alert"
           className={`mb-6 p-4 rounded-xl text-xs flex items-start gap-2.5 border ${
             serverMessage.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              ? "bg-[#EDF1EA] border-[#D6DCD2] text-[#344536]"
               : "bg-red-50 border-red-200 text-red-800"
           }`}
         >
           {serverMessage.type === "success" ? (
-            <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-emerald-600" />
+            <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-[#4B6043]" />
           ) : (
             <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
           )}
@@ -413,7 +413,7 @@ export default function OnboardingWizard({
       {/* Form Card */}
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         {currentStep === 1 && (
           <Step1PersonalInfo
@@ -466,8 +466,8 @@ export default function OnboardingWizard({
               disabled={isBusy}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold border transition-colors hover:bg-gray-50 disabled:opacity-60"
               style={{
-                borderColor: "#DCE4EF",
-                color: "#142B45",
+                borderColor: "#E8EAE6",
+                color: "#344536",
               }}
             >
               <ArrowLeft size={14} />
@@ -484,7 +484,7 @@ export default function OnboardingWizard({
                 onClick={handleNext}
                 disabled={isBusy}
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-xs font-semibold text-white transition-opacity shadow-sm hover:opacity-95 disabled:opacity-60"
-                style={{ backgroundColor: "#142B45" }}
+                style={{ backgroundColor: "#344536" }}
               >
                 {isSavingStep ? (
                   <>
@@ -504,7 +504,7 @@ export default function OnboardingWizard({
                 onClick={handleSubmit}
                 disabled={isBusy}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs font-bold text-white transition-opacity shadow-sm hover:opacity-95 disabled:opacity-60"
-                style={{ backgroundColor: "#C5A059" }}
+                style={{ backgroundColor: "#4B6043" }}
               >
                 {isSubmitting ? (
                   <>

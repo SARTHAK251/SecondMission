@@ -18,7 +18,7 @@ export default function Step1PersonalInfo({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#142B45" }}>
+        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#344536" }}>
           Personal Information
         </h2>
         <p className="mt-1 text-xs text-gray-500 leading-relaxed">
@@ -33,7 +33,7 @@ export default function Step1PersonalInfo({
           <label
             htmlFor="full_name"
             className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Full Legal or Preferred Name <span className="text-red-500">*</span>
           </label>
@@ -50,9 +50,9 @@ export default function Step1PersonalInfo({
               onChange={(e) => updateFormData({ full_name: e.target.value })}
               placeholder="e.g. Marcus Johnson"
               className={`w-full pl-9 pr-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
-                errors.full_name ? "border-red-400 bg-red-50/30" : "border-[#DCE4EF] bg-white"
+                errors.full_name ? "border-red-400 bg-red-50/30" : "border-[#E8EAE6] bg-white"
               }`}
-              style={{ color: "#202B38" }}
+              style={{ color: "#252A25" }}
             />
           </div>
           {errors.full_name && (
@@ -68,7 +68,7 @@ export default function Step1PersonalInfo({
           <label
             htmlFor="phone"
             className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Contact Phone Number <span className="text-red-500">*</span>
           </label>
@@ -85,9 +85,9 @@ export default function Step1PersonalInfo({
               onChange={(e) => updateFormData({ phone: e.target.value })}
               placeholder="e.g. (555) 234-5678"
               className={`w-full pl-9 pr-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
-                errors.phone ? "border-red-400 bg-red-50/30" : "border-[#DCE4EF] bg-white"
+                errors.phone ? "border-red-400 bg-red-50/30" : "border-[#E8EAE6] bg-white"
               }`}
-              style={{ color: "#202B38" }}
+              style={{ color: "#252A25" }}
             />
           </div>
           {errors.phone && (
@@ -106,7 +106,7 @@ export default function Step1PersonalInfo({
           <label
             htmlFor="location"
             className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Current City & State / Base <span className="text-red-500">*</span>
           </label>
@@ -123,9 +123,9 @@ export default function Step1PersonalInfo({
               onChange={(e) => updateFormData({ location: e.target.value })}
               placeholder="e.g. San Antonio, TX or Fort Cavazos, TX"
               className={`w-full pl-9 pr-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
-                errors.location ? "border-red-400 bg-red-50/30" : "border-[#DCE4EF] bg-white"
+                errors.location ? "border-red-400 bg-red-50/30" : "border-[#E8EAE6] bg-white"
               }`}
-              style={{ color: "#202B38" }}
+              style={{ color: "#252A25" }}
             />
           </div>
           {errors.location && (

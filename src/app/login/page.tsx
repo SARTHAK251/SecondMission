@@ -34,7 +34,7 @@ export default async function LoginPage() {
           <Link
             href="/register"
             className="font-semibold hover:underline transition-colors"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Create an account
           </Link>

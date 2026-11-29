@@ -1,20 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #142B45;
-  --blue: #456789;
-  --bg: #F5F7FA;
-  --white: #FFFFFF;
-  --gold: #C5A059;
-  --text: #202B38;
+  --army-green: #4B6043;
+  --deep-olive: #344536;
+  --sage: #87977A;
+  --bg: #FAFAF7;
+  --card: #FFFFFF;
+  --light-grey: #E8EAE6;
+  --text: #252A25;
+  --muted: #747B73;
+  --subtle-green: #EDF1EA;
 }
 
 @theme inline {
-  --color-navy: var(--navy);
-  --color-blue: var(--blue);
+  --color-army-green: var(--army-green);
+  --color-deep-olive: var(--deep-olive);
+  --color-sage: var(--sage);
   --color-bg: var(--bg);
-  --color-gold: var(--gold);
+  --color-card: var(--card);
+  --color-light-grey: var(--light-grey);
   --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-subtle-green: var(--subtle-green);
   --font-sans: var(--font-inter);
 }
 
@@ -27,4 +34,14 @@ body {
   font-family: var(--font-inter, 'Inter', system-ui, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--deep-olive);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }

@@ -24,7 +24,7 @@ const STEPS: Step[] = [
     title: "Share Your Experience",
     description:
       "Tell us about your military service, roles, responsibilities and the skills you developed throughout your career.",
-    accentColor: "#456789",
+    accentColor: "#747B73",
   },
   {
     icon: BrainCircuit,
@@ -32,7 +32,7 @@ const STEPS: Step[] = [
     title: "Discover Your Skills",
     description:
       "Our AI maps your military experience to in-demand civilian competencies, surfacing strengths you may not have known were transferable.",
-    accentColor: "#C5A059",
+    accentColor: "#4B6043",
   },
   {
     icon: FileBadge,
@@ -40,7 +40,7 @@ const STEPS: Step[] = [
     title: "Build Your Profile",
     description:
       "Generate an ATS-optimised resume and professional profile that communicates your value clearly to civilian employers.",
-    accentColor: "#7ecba1",
+    accentColor: "#87977A",
   },
   {
     icon: Compass,
@@ -48,7 +48,7 @@ const STEPS: Step[] = [
     title: "Explore Opportunities",
     description:
       "Browse personalised career recommendations matched to your skill set, with pathways for roles you are ready for today.",
-    accentColor: "#C5A059",
+    accentColor: "#4B6043",
   },
 ];
 
@@ -69,7 +69,7 @@ export default function HowItWorks() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
             className="text-xs font-semibold uppercase tracking-widest mb-3"
-            style={{ color: "#C5A059" }}
+            style={{ color: "#4B6043" }}
           >
             How It Works
           </motion.p>
@@ -79,7 +79,7 @@ export default function HowItWorks() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.08 }}
             className="text-3xl md:text-4xl font-bold"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Your Path to a Civilian Career
           </motion.h2>
@@ -89,7 +89,7 @@ export default function HowItWorks() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.14 }}
             className="mt-4 text-base leading-relaxed"
-            style={{ color: "#456789" }}
+            style={{ color: "#747B73" }}
           >
             A straightforward four-step process designed to take you from your
             service record to your next career milestone.
@@ -115,18 +115,18 @@ export default function HowItWorks() {
                   <div className="hidden lg:flex absolute top-[2.2rem] left-[calc(100%+0.5rem)] items-center z-10 w-6">
                     <div
                       className="h-px flex-1"
-                      style={{ backgroundColor: "#dce4ef" }}
+                      style={{ backgroundColor: "#E8EAE6" }}
                     />
                     <div
                       className="border-t border-r w-2 h-2 rotate-45 -ml-1"
-                      style={{ borderColor: "#dce4ef" }}
+                      style={{ borderColor: "#E8EAE6" }}
                     />
                   </div>
                 )}
 
                 <div
                   className="rounded-2xl p-6 h-full border flex flex-col transition-shadow duration-300 group-hover:shadow-lg"
-                  style={{ borderColor: "#e8edf3", backgroundColor: "#F5F7FA" }}
+                  style={{ borderColor: "#E8EAE6", backgroundColor: "#FAFAF7" }}
                 >
                   {/* Accent bar */}
                   <div
@@ -138,7 +138,7 @@ export default function HowItWorks() {
                   <div className="flex items-start justify-between mb-5">
                     <div
                       className="inline-flex items-center justify-center h-12 w-12 rounded-xl transition-colors duration-300 group-hover:opacity-90"
-                      style={{ backgroundColor: "#142B45" }}
+                      style={{ backgroundColor: "#344536" }}
                     >
                       <Icon
                         size={21}
@@ -148,7 +148,7 @@ export default function HowItWorks() {
                     </div>
                     <span
                       className="text-4xl font-bold leading-none select-none tabular-nums"
-                      style={{ color: "#dce4ef" }}
+                      style={{ color: "#E8EAE6" }}
                     >
                       {step.step}
                     </span>
@@ -156,13 +156,13 @@ export default function HowItWorks() {
 
                   <h3
                     className="text-base font-semibold mb-2"
-                    style={{ color: "#142B45" }}
+                    style={{ color: "#344536" }}
                   >
                     {step.title}
                   </h3>
                   <p
                     className="text-sm leading-relaxed"
-                    style={{ color: "#456789" }}
+                    style={{ color: "#747B73" }}
                   >
                     {step.description}
                   </p>

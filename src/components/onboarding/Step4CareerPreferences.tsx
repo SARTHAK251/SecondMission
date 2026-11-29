@@ -59,7 +59,7 @@ export default function Step4CareerPreferences({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#142B45" }}>
+        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#344536" }}>
           Target Career Preferences
         </h2>
         <p className="mt-1 text-xs text-gray-500 leading-relaxed">
@@ -71,7 +71,7 @@ export default function Step4CareerPreferences({
       <div className="space-y-5">
         {/* Preferred Industries */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#142B45" }}>
+          <label className="block text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#344536" }}>
             Target Industries (Select 1 or more) <span className="text-red-500">*</span>
           </label>
           <p className="text-xs text-gray-500 mb-2.5">
@@ -92,14 +92,14 @@ export default function Step4CareerPreferences({
                   onClick={() => toggleIndustry(industry)}
                   className={`p-2.5 rounded-xl border text-xs font-medium text-left transition-all flex items-center justify-between ${
                     isSelected
-                      ? "border-[#142B45] bg-[#142B45] text-white shadow-xs"
-                      : "border-[#DCE4EF] bg-white text-[#202B38] hover:border-[#142B45]"
+                      ? "border-[#344536] bg-[#344536] text-white shadow-xs"
+                      : "border-[#E8EAE6] bg-white text-[#252A25] hover:border-[#344536]"
                   }`}
                 >
                   <span className="truncate">{industry}</span>
                   <span
                     className={`h-4 w-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ml-1.5 ${
-                      isSelected ? "bg-[#C5A059] text-[#142B45] font-bold" : "border border-gray-300"
+                      isSelected ? "bg-[#4B6043] text-[#344536] font-bold" : "border border-gray-300"
                     }`}
                   >
                     {isSelected ? "✓" : ""}
@@ -118,7 +118,7 @@ export default function Step4CareerPreferences({
 
         {/* Preferred Roles */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#142B45" }}>
+          <label className="block text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: "#344536" }}>
             Target Role Titles & Functions <span className="text-red-500">*</span>
           </label>
           <p className="text-xs text-gray-500 mb-2">
@@ -135,8 +135,8 @@ export default function Step4CareerPreferences({
                   onClick={() => (isSelected ? removeRole(role) : addRole(role))}
                   className={`text-xs px-2.5 py-1 rounded-full border transition-all ${
                     isSelected
-                      ? "bg-[#142B45] text-[#C5A059] border-[#142B45] font-semibold"
-                      : "bg-[#F5F7FA] text-[#456789] border-[#DCE4EF] hover:border-[#142B45]"
+                      ? "bg-[#344536] text-[#4B6043] border-[#344536] font-semibold"
+                      : "bg-[#FAFAF7] text-[#747B73] border-[#E8EAE6] hover:border-[#344536]"
                   }`}
                 >
                   {isSelected ? "✓ " : "+ "}
@@ -153,14 +153,14 @@ export default function Step4CareerPreferences({
               onChange={(e) => setCustomRole(e.target.value)}
               onKeyDown={handleCustomRoleKeyDown}
               placeholder="e.g. Chief of Staff, Fleet Supervisor, DevOps Engineer..."
-              className="flex-1 px-3.5 py-2 rounded-lg border border-[#DCE4EF] text-sm focus:outline-none focus:ring-2 focus:ring-[#142B45] bg-white"
-              style={{ color: "#202B38" }}
+              className="flex-1 px-3.5 py-2 rounded-lg border border-[#E8EAE6] text-sm focus:outline-none focus:ring-2 focus:ring-[#344536] bg-white"
+              style={{ color: "#252A25" }}
             />
             <button
               type="button"
               onClick={() => addRole(customRole)}
               className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-semibold text-white shadow-xs transition-opacity hover:opacity-90"
-              style={{ backgroundColor: "#142B45" }}
+              style={{ backgroundColor: "#344536" }}
             >
               <Plus size={14} />
               Add
@@ -186,8 +186,8 @@ export default function Step4CareerPreferences({
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border"
                     style={{
                       backgroundColor: "#FFFFFF",
-                      borderColor: "#DCE4EF",
-                      color: "#142B45",
+                      borderColor: "#E8EAE6",
+                      color: "#344536",
                     }}
                   >
                     <span>{role}</span>
@@ -211,7 +211,7 @@ export default function Step4CareerPreferences({
           <label
             htmlFor="preferred_location"
             className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Target Location & Work Arrangement <span className="text-red-500">*</span>
           </label>
@@ -230,9 +230,9 @@ export default function Step4CareerPreferences({
               className={`w-full pl-9 pr-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
                 errors.preferred_location
                   ? "border-red-400 bg-red-50/30"
-                  : "border-[#DCE4EF] bg-white"
+                  : "border-[#E8EAE6] bg-white"
               }`}
-              style={{ color: "#202B38" }}
+              style={{ color: "#252A25" }}
             />
           </div>
           {errors.preferred_location && (

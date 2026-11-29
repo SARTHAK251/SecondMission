@@ -82,9 +82,9 @@ export default function LoginForm() {
           role="alert"
           className="rounded-lg p-3 text-xs flex items-start gap-2.5 border"
           style={{
-            backgroundColor: "#FEF2F2",
-            borderColor: "#FCA5A5",
-            color: "#991B1B",
+            backgroundColor: "#F5F6F3",
+            borderColor: "#C9CEC6",
+            color: "#344536",
           }}
         >
           <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
@@ -98,9 +98,9 @@ export default function LoginForm() {
           role="status"
           className="rounded-lg p-3 text-xs flex items-start gap-2.5 border"
           style={{
-            backgroundColor: "#F0FDF4",
-            borderColor: "#86EFAC",
-            color: "#166534",
+            backgroundColor: "#EDF1EA",
+            borderColor: "#B8C4B0",
+            color: "#344536",
           }}
         >
           <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-green-600" />
@@ -113,7 +113,7 @@ export default function LoginForm() {
         <label
           htmlFor="email"
           className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-          style={{ color: "#142B45" }}
+          style={{ color: "#344536" }}
         >
           Email Address
         </label>
@@ -129,8 +129,8 @@ export default function LoginForm() {
           placeholder="name@example.com"
           className="w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
           style={{
-            borderColor: "#DCE4EF",
-            color: "#202B38",
+            borderColor: "#E8EAE6",
+            color: "#252A25",
             backgroundColor: "#FFFFFF",
           }}
         />
@@ -142,14 +142,14 @@ export default function LoginForm() {
           <label
             htmlFor="password"
             className="block text-xs font-semibold uppercase tracking-wider"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Password
           </label>
           <Link
             href="/forgot-password"
             className="text-xs font-medium hover:underline transition-colors"
-            style={{ color: "#456789" }}
+            style={{ color: "#747B73" }}
             tabIndex={loading ? -1 : 0}
           >
             Forgot password?
@@ -168,8 +168,8 @@ export default function LoginForm() {
             placeholder="Enter your password"
             className="w-full px-3.5 py-2.5 pr-10 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
-              borderColor: "#DCE4EF",
-              color: "#202B38",
+              borderColor: "#E8EAE6",
+              color: "#252A25",
               backgroundColor: "#FFFFFF",
             }}
           />
@@ -195,12 +195,12 @@ export default function LoginForm() {
           checked={rememberMe}
           onChange={(e) => setRememberMe(e.target.checked)}
           className="h-4 w-4 rounded border-gray-300 focus:ring-offset-0 cursor-pointer"
-          style={{ accentColor: "#142B45" }}
+          style={{ accentColor: "#344536" }}
         />
         <label
           htmlFor="remember-me"
           className="ml-2 block text-xs cursor-pointer select-none"
-          style={{ color: "#456789" }}
+          style={{ color: "#747B73" }}
         >
           Remember this session on this device
         </label>
@@ -212,7 +212,7 @@ export default function LoginForm() {
         disabled={loading}
         className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold text-white transition-all shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{
-          backgroundColor: "#142B45",
+          backgroundColor: "#344536",
         }}
       >
         {loading ? (

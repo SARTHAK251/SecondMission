@@ -33,7 +33,7 @@ export default async function ForgotPasswordPage() {
           <Link
             href="/login"
             className="font-semibold hover:underline transition-colors"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Sign in
           </Link>

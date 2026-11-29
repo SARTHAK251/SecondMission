@@ -27,20 +27,20 @@ export default async function OnboardingLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#F5F7FA" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#FAFAF7" }}>
       {/* Top Header */}
       <header
         className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b shadow-xs"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <Link href="/dashboard" className="flex items-center gap-2">
               <span
                 className="text-lg sm:text-xl font-bold tracking-tight"
-                style={{ color: "#142B45" }}
+                style={{ color: "#344536" }}
               >
-                Second<span style={{ color: "#C5A059" }}>Mission</span>
+                Second<span style={{ color: "#4B6043" }}>Mission</span>
               </span>
             </Link>
 

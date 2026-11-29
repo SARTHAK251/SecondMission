@@ -26,7 +26,7 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#F5F7FA" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#FAFAF7" }}>
       <DashboardHeader user={user} />
       <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {children}

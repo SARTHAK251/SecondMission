@@ -20,7 +20,7 @@ export default function ResetPasswordPage() {
           <Link
             href="/forgot-password"
             className="font-semibold hover:underline transition-colors"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Request a new reset link
           </Link>

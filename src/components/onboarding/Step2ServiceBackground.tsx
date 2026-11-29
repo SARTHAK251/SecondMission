@@ -18,7 +18,7 @@ export default function Step2ServiceBackground({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#142B45" }}>
+        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#344536" }}>
           Service Background
         </h2>
         <p className="mt-1 text-xs text-gray-500 leading-relaxed">
@@ -31,14 +31,14 @@ export default function Step2ServiceBackground({
       <div
         className="rounded-xl p-4 border flex items-start gap-3"
         style={{
-          backgroundColor: "#FFFBEB",
-          borderColor: "#FDE68A",
-          color: "#92400E",
+          backgroundColor: "#F5F6F3",
+          borderColor: "#D6DCD2",
+          color: "#344536",
         }}
       >
-        <ShieldAlert size={20} className="shrink-0 mt-0.5 text-amber-600" />
+        <ShieldAlert size={20} className="shrink-0 mt-0.5 text-[#4B6043]" />
         <div className="text-xs leading-relaxed">
-          <p className="font-bold uppercase tracking-wider text-[11px] mb-0.5 text-amber-900">
+          <p className="font-bold uppercase tracking-wider text-[11px] mb-0.5 text-[#344536]">
             Security & Compliance Reminder
           </p>
           <p>
@@ -57,13 +57,13 @@ export default function Step2ServiceBackground({
             <label
               htmlFor="years_of_service"
               className="block text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "#142B45" }}
+              style={{ color: "#344536" }}
             >
               Years of Active / Reserve Service <span className="text-red-500">*</span>
             </label>
             <span
               className="text-xs font-bold px-2.5 py-0.5 rounded-md"
-              style={{ backgroundColor: "#F5F7FA", color: "#142B45" }}
+              style={{ backgroundColor: "#FAFAF7", color: "#344536" }}
             >
               {formData.years_of_service} {Number(formData.years_of_service) === 1 ? "Year" : "Years"}
             </span>
@@ -79,7 +79,7 @@ export default function Step2ServiceBackground({
               onChange={(e) =>
                 updateFormData({ years_of_service: Math.max(0, parseInt(e.target.value) || 0) })
               }
-              className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#142B45]"
+              className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#344536]"
             />
             <div className="relative w-24 shrink-0">
               <input
@@ -93,8 +93,8 @@ export default function Step2ServiceBackground({
                 onChange={(e) =>
                   updateFormData({ years_of_service: Math.max(0, parseInt(e.target.value) || 0) })
                 }
-                className="w-full px-3 py-2 text-center rounded-lg border text-sm font-semibold border-[#DCE4EF] focus:outline-none focus:ring-2 focus:ring-[#142B45]"
-                style={{ color: "#142B45" }}
+                className="w-full px-3 py-2 text-center rounded-lg border text-sm font-semibold border-[#E8EAE6] focus:outline-none focus:ring-2 focus:ring-[#344536]"
+                style={{ color: "#344536" }}
               />
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function Step2ServiceBackground({
           <label
             htmlFor="service_category"
             className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Broad Service Field / Occupational Category <span className="text-red-500">*</span>
           </label>
@@ -123,15 +123,15 @@ export default function Step2ServiceBackground({
               value={formData.service_category}
               onChange={(e) => updateFormData({ service_category: e.target.value })}
               className={`w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 bg-white cursor-pointer ${
-                errors.service_category ? "border-red-400 bg-red-50/30" : "border-[#DCE4EF]"
+                errors.service_category ? "border-red-400 bg-red-50/30" : "border-[#E8EAE6]"
               }`}
-              style={{ color: formData.service_category ? "#202B38" : "#9CA3AF" }}
+              style={{ color: formData.service_category ? "#252A25" : "#87977A" }}
             >
               <option value="" disabled>
                 Select your primary occupational field...
               </option>
               {SERVICE_CATEGORIES.map((category) => (
-                <option key={category} value={category} style={{ color: "#202B38" }}>
+                <option key={category} value={category} style={{ color: "#252A25" }}>
                   {category}
                 </option>
               ))}
@@ -151,7 +151,7 @@ export default function Step2ServiceBackground({
             <label
               htmlFor="responsibilities"
               className="block text-xs font-semibold uppercase tracking-wider"
-              style={{ color: "#142B45" }}
+              style={{ color: "#344536" }}
             >
               Core Responsibilities & Leadership Scope <span className="text-red-500">*</span>
             </label>
@@ -168,9 +168,9 @@ export default function Step2ServiceBackground({
             onChange={(e) => updateFormData({ responsibilities: e.target.value })}
             placeholder="e.g. Led a team of 14 personnel in communication system maintenance, inventory control across $8M in unit assets, and coordinated cross-functional daily training drills with zero safety incidents."
             className={`w-full p-3 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 ${
-              errors.responsibilities ? "border-red-400 bg-red-50/30" : "border-[#DCE4EF] bg-white"
+              errors.responsibilities ? "border-red-400 bg-red-50/30" : "border-[#E8EAE6] bg-white"
             }`}
-            style={{ color: "#202B38" }}
+            style={{ color: "#252A25" }}
           />
           {errors.responsibilities && (
             <p className="mt-1 text-xs text-red-600 flex items-center gap-1">

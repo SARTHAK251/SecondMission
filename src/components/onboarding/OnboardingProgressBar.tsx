@@ -27,15 +27,15 @@ export default function OnboardingProgressBar({
         <div className="flex items-center gap-2">
           <span
             className="font-bold px-2.5 py-0.5 rounded-full text-[11px]"
-            style={{ backgroundColor: "#142B45", color: "#C5A059" }}
+            style={{ backgroundColor: "#344536", color: "#4B6043" }}
           >
             Step {currentStep} of {totalSteps}
           </span>
-          <span className="font-semibold text-sm hidden sm:inline" style={{ color: "#142B45" }}>
+          <span className="font-semibold text-sm hidden sm:inline" style={{ color: "#344536" }}>
             {stepTitles[currentStep - 1]}
           </span>
         </div>
-        <span className="font-medium" style={{ color: "#456789" }}>
+        <span className="font-medium" style={{ color: "#747B73" }}>
           {progressPercent}% Completed
         </span>
       </div>
@@ -46,7 +46,7 @@ export default function OnboardingProgressBar({
           className="h-full transition-all duration-300 rounded-full"
           style={{
             width: `${Math.max(10, progressPercent)}%`,
-            backgroundColor: "#C5A059",
+            backgroundColor: "#4B6043",
           }}
         />
       </div>
@@ -72,14 +72,14 @@ export default function OnboardingProgressBar({
               <div
                 className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
                   isCompleted
-                    ? "bg-emerald-600 text-white"
+                    ? "bg-[#87977A] text-white"
                     : isCurrent
                     ? "text-white ring-2 ring-offset-1"
                     : "bg-gray-200 text-gray-500"
                 }`}
                 style={
                   isCurrent
-                    ? { backgroundColor: "#142B45", "--tw-ring-color": "#C5A059" } as React.CSSProperties
+                    ? { backgroundColor: "#344536", "--tw-ring-color": "#4B6043" } as React.CSSProperties
                     : {}
                 }
               >
@@ -91,7 +91,7 @@ export default function OnboardingProgressBar({
                     isCurrent ? "font-bold" : ""
                   }`}
                   style={{
-                    color: isCurrent ? "#142B45" : isCompleted ? "#202B38" : "#8DAFC7",
+                    color: isCurrent ? "#344536" : isCompleted ? "#252A25" : "#87977A",
                   }}
                 >
                   {title}

@@ -51,10 +51,10 @@ export default function Navbar() {
             <Link
               href="#top"
               className="shrink-0 text-xl font-bold tracking-tight"
-              style={{ color: "#142B45" }}
+              style={{ color: "#344536" }}
               onClick={closeMenu}
             >
-              Second<span style={{ color: "#C5A059" }}>Mission</span>
+              Second<span style={{ color: "#4B6043" }}>Mission</span>
             </Link>
 
             {/* Desktop nav */}
@@ -64,9 +64,9 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   className="text-sm font-medium transition-colors duration-200"
-                  style={{ color: "#456789" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "#142B45")}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = "#456789")}
+                  style={{ color: "#747B73" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#344536")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#747B73")}
                 >
                   {link.label}
                 </Link>
@@ -77,15 +77,15 @@ export default function Navbar() {
             <div className="hidden md:flex items-center gap-3 shrink-0">
               <Link
                 href="/login"
-                className="text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200 hover:bg-[#F5F7FA]"
-                style={{ color: "#142B45" }}
+                className="text-sm font-medium px-4 py-2 rounded-md transition-colors duration-200 hover:bg-[#FAFAF7]"
+                style={{ color: "#344536" }}
               >
                 Login
               </Link>
               <Link
                 href="/register"
                 className="text-sm font-semibold px-5 py-2 rounded-md text-white transition-opacity duration-200 hover:opacity-90"
-                style={{ backgroundColor: "#142B45" }}
+                style={{ backgroundColor: "#344536" }}
               >
                 Get Started
               </Link>
@@ -94,7 +94,7 @@ export default function Navbar() {
             {/* Mobile hamburger */}
             <button
               className="md:hidden p-2 rounded-md"
-              style={{ color: "#142B45" }}
+              style={{ color: "#344536" }}
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
@@ -113,7 +113,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   className="text-sm font-medium py-2.5 border-b border-gray-50 last:border-0"
-                  style={{ color: "#202B38" }}
+                  style={{ color: "#252A25" }}
                   onClick={closeMenu}
                 >
                   {link.label}
@@ -123,7 +123,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   className="text-sm font-medium text-center py-2.5 rounded-md border"
-                  style={{ color: "#142B45", borderColor: "#142B45" }}
+                  style={{ color: "#344536", borderColor: "#344536" }}
                   onClick={closeMenu}
                 >
                   Login
@@ -131,7 +131,7 @@ export default function Navbar() {
                 <Link
                   href="/register"
                   className="text-sm font-semibold text-center py-2.5 rounded-md text-white"
-                  style={{ backgroundColor: "#142B45" }}
+                  style={{ backgroundColor: "#344536" }}
                   onClick={closeMenu}
                 >
                   Get Started

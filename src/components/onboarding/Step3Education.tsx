@@ -47,7 +47,7 @@ export default function Step3Education({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#142B45" }}>
+        <h2 className="text-xl font-bold tracking-tight" style={{ color: "#344536" }}>
           Education & Credentials
         </h2>
         <p className="mt-1 text-xs text-gray-500 leading-relaxed">
@@ -62,7 +62,7 @@ export default function Step3Education({
           <label
             htmlFor="highest_qualification"
             className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-            style={{ color: "#142B45" }}
+            style={{ color: "#344536" }}
           >
             Highest Level of Education <span className="text-red-500">*</span>
           </label>
@@ -76,15 +76,15 @@ export default function Step3Education({
               className={`w-full px-3.5 py-2.5 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 bg-white cursor-pointer ${
                 errors.highest_qualification
                   ? "border-red-400 bg-red-50/30"
-                  : "border-[#DCE4EF]"
+                  : "border-[#E8EAE6]"
               }`}
-              style={{ color: formData.highest_qualification ? "#202B38" : "#9CA3AF" }}
+              style={{ color: formData.highest_qualification ? "#252A25" : "#87977A" }}
             >
               <option value="" disabled>
                 Select your highest education level...
               </option>
               {EDUCATION_QUALIFICATIONS.map((qual) => (
-                <option key={qual} value={qual} style={{ color: "#202B38" }}>
+                <option key={qual} value={qual} style={{ color: "#252A25" }}>
                   {qual}
                 </option>
               ))}
@@ -100,7 +100,7 @@ export default function Step3Education({
 
         {/* Certifications and Licensures */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: "#142B45" }}>
+          <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: "#344536" }}>
             Professional Certifications & Licenses
           </label>
           <p className="text-xs text-gray-500 mb-2">
@@ -120,8 +120,8 @@ export default function Step3Education({
                   }
                   className={`text-xs px-2.5 py-1 rounded-full border transition-all ${
                     isSelected
-                      ? "bg-[#142B45] text-[#C5A059] border-[#142B45] font-semibold"
-                      : "bg-[#F5F7FA] text-[#456789] border-[#DCE4EF] hover:border-[#142B45]"
+                      ? "bg-[#344536] text-[#4B6043] border-[#344536] font-semibold"
+                      : "bg-[#FAFAF7] text-[#747B73] border-[#E8EAE6] hover:border-[#344536]"
                   }`}
                 >
                   {isSelected ? "✓ " : "+ "}
@@ -139,14 +139,14 @@ export default function Step3Education({
               onChange={(e) => setCustomCert(e.target.value)}
               onKeyDown={handleCustomCertKeyDown}
               placeholder="e.g. Six Sigma Black Belt, CDL, Azure Fundamentals..."
-              className="flex-1 px-3.5 py-2 rounded-lg border border-[#DCE4EF] text-sm focus:outline-none focus:ring-2 focus:ring-[#142B45] bg-white"
-              style={{ color: "#202B38" }}
+              className="flex-1 px-3.5 py-2 rounded-lg border border-[#E8EAE6] text-sm focus:outline-none focus:ring-2 focus:ring-[#344536] bg-white"
+              style={{ color: "#252A25" }}
             />
             <button
               type="button"
               onClick={() => addCertification(customCert)}
               className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-xs font-semibold text-white shadow-xs transition-opacity hover:opacity-90"
-              style={{ backgroundColor: "#142B45" }}
+              style={{ backgroundColor: "#344536" }}
             >
               <Plus size={14} />
               Add
@@ -166,8 +166,8 @@ export default function Step3Education({
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border"
                     style={{
                       backgroundColor: "#FFFFFF",
-                      borderColor: "#DCE4EF",
-                      color: "#142B45",
+                      borderColor: "#E8EAE6",
+                      color: "#344536",
                     }}
                   >
                     <span>{cert}</span>

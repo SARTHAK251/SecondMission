@@ -268,24 +268,24 @@ export default function CareerTransitionRoadmapSection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div
               className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
-              style={{ backgroundColor: "#F5F7FA" }}
+              style={{ backgroundColor: "#FAFAF7" }}
             >
-              <Compass size={20} style={{ color: "#456789" }} />
+              <Compass size={20} style={{ color: "#747B73" }} />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+                <h2 className="text-base font-bold" style={{ color: "#344536" }}>
                   Career Transition Roadmap
                 </h2>
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                  style={{ backgroundColor: "#F5F7FA", color: "#456789" }}
+                  style={{ backgroundColor: "#FAFAF7", color: "#747B73" }}
                 >
                   <Lock size={10} />
                   Locked
@@ -293,7 +293,7 @@ export default function CareerTransitionRoadmapSection({
               </div>
               <p
                 className="text-xs leading-relaxed max-w-2xl"
-                style={{ color: "#456789" }}
+                style={{ color: "#747B73" }}
               >
                 Complete your veteran profile to activate personalized, phased transition
                 roadmaps. We convert your skill gap analysis into focused milestones,
@@ -305,7 +305,7 @@ export default function CareerTransitionRoadmapSection({
           <Link
             href="/onboarding"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95 shrink-0"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             <span>Complete Onboarding</span>
             <ArrowRight size={14} />
@@ -322,38 +322,38 @@ export default function CareerTransitionRoadmapSection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-5"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
           <div
             className="h-9 w-9 rounded-lg flex items-center justify-center"
-            style={{ backgroundColor: "#F5F7FA" }}
+            style={{ backgroundColor: "#FAFAF7" }}
           >
-            <Compass size={18} style={{ color: "#142B45" }} />
+            <Compass size={18} style={{ color: "#344536" }} />
           </div>
           <div>
-            <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+            <h2 className="text-base font-bold" style={{ color: "#344536" }}>
               Career Transition Roadmap
             </h2>
-            <p className="text-xs" style={{ color: "#456789" }}>
+            <p className="text-xs" style={{ color: "#747B73" }}>
               Phased milestones, actionable tasks, and targeted timelines for civilian roles.
             </p>
           </div>
         </div>
 
-        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#FAFCFF] space-y-3">
+        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#EDF1EA] space-y-3">
           <div
             className="h-12 w-12 rounded-full mx-auto flex items-center justify-center"
-            style={{ backgroundColor: "#F0F4F8" }}
+            style={{ backgroundColor: "#EDF1EA" }}
           >
-            <Compass size={20} style={{ color: "#C5A059" }} />
+            <Compass size={20} style={{ color: "#4B6043" }} />
           </div>
-          <h3 className="text-sm font-bold" style={{ color: "#142B45" }}>
+          <h3 className="text-sm font-bold" style={{ color: "#344536" }}>
             Select a Career to View Your Transition Roadmap
           </h3>
           <p
             className="text-xs leading-relaxed max-w-lg mx-auto"
-            style={{ color: "#456789" }}
+            style={{ color: "#747B73" }}
           >
             Choose any civilian career from your recommendations or skill gap analysis to
             generate a tailored, milestone-based roadmap. Track task completion locally as you
@@ -362,7 +362,7 @@ export default function CareerTransitionRoadmapSection({
           <div className="pt-2">
             <button
               onClick={handleBackToRecommendations}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#142B45] hover:opacity-95 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#344536] hover:opacity-95 cursor-pointer shadow-xs"
             >
               <Compass size={13} />
               <span>Browse Career Pathways</span>
@@ -380,10 +380,10 @@ export default function CareerTransitionRoadmapSection({
     return (
       <div
         className="bg-white rounded-2xl p-8 border shadow-xs flex flex-col items-center justify-center text-center space-y-3"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
-        <Loader2 className="animate-spin" size={24} style={{ color: "#C5A059" }} />
-        <p className="text-xs font-medium" style={{ color: "#456789" }}>
+        <Loader2 className="animate-spin" size={24} style={{ color: "#4B6043" }} />
+        <p className="text-xs font-medium" style={{ color: "#747B73" }}>
           Generating personalized transition roadmap and milestones...
         </p>
       </div>
@@ -397,28 +397,28 @@ export default function CareerTransitionRoadmapSection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-5"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex items-center justify-between border-b border-gray-100 pb-4">
           <div className="flex items-center gap-3">
             <div
               className="h-9 w-9 rounded-lg flex items-center justify-center"
-              style={{ backgroundColor: "#F5F7FA" }}
+              style={{ backgroundColor: "#FAFAF7" }}
             >
-              <Compass size={18} style={{ color: "#142B45" }} />
+              <Compass size={18} style={{ color: "#344536" }} />
             </div>
             <div>
-              <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+              <h2 className="text-base font-bold" style={{ color: "#344536" }}>
                 Career Transition Roadmap
               </h2>
-              <p className="text-xs" style={{ color: "#456789" }}>
+              <p className="text-xs" style={{ color: "#747B73" }}>
                 Roadmap service notice
               </p>
             </div>
           </div>
           <button
             onClick={handleBackToRecommendations}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#456789] hover:text-[#142B45]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#747B73] hover:text-[#344536]"
           >
             <ArrowLeft size={13} />
             <span>Back to Pathways</span>
@@ -427,11 +427,11 @@ export default function CareerTransitionRoadmapSection({
 
         <div
           role="alert"
-          className="rounded-xl p-4 border flex items-start gap-3 bg-amber-50 border-amber-200 text-amber-900 text-xs shadow-xs"
+          className="rounded-xl p-4 border flex items-start gap-3 bg-[#F5F6F3] border-[#D6DCD2] text-[#344536] text-xs shadow-xs"
         >
-          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600" />
+          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-[#4B6043]" />
           <div className="flex-1 space-y-1">
-            <p className="font-semibold text-amber-950">
+            <p className="font-semibold text-[#344536]">
               Unable to Generate Transition Roadmap
             </p>
             <p className="leading-relaxed">{error}</p>
@@ -439,7 +439,7 @@ export default function CareerTransitionRoadmapSection({
               <div className="pt-2">
                 <a
                   href="#skill-translation"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#142B45] hover:opacity-95"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#344536] hover:opacity-95"
                 >
                   <Sparkles size={12} />
                   <span>Go to Military Skill Translation</span>
@@ -453,7 +453,7 @@ export default function CareerTransitionRoadmapSection({
           {selectedCareerId && (
             <button
               onClick={() => fetchRoadmap(selectedCareerId, true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536] cursor-pointer"
             >
               <RefreshCw size={13} />
               <span>Retry Roadmap</span>
@@ -465,7 +465,7 @@ export default function CareerTransitionRoadmapSection({
               setRoadmapData(null);
               setError(null);
             }}
-            className="text-xs font-semibold text-[#456789] hover:underline"
+            className="text-xs font-semibold text-[#747B73] hover:underline"
           >
             Clear Selection
           </button>
@@ -502,7 +502,7 @@ export default function CareerTransitionRoadmapSection({
   return (
     <div
       className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-6"
-      style={{ borderColor: "#E8EDF3" }}
+      style={{ borderColor: "#E8EAE6" }}
     >
       {/* Navigation Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-5">
@@ -510,7 +510,7 @@ export default function CareerTransitionRoadmapSection({
           <div className="flex items-center gap-2">
             <button
               onClick={handleBackToRecommendations}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#456789] hover:text-[#142B45] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#747B73] hover:text-[#344536] cursor-pointer transition-colors"
             >
               <ArrowLeft size={13} />
               <span>Pathways</span>
@@ -518,25 +518,25 @@ export default function CareerTransitionRoadmapSection({
             <span className="text-gray-300">&bull;</span>
             <button
               onClick={handleOpenSkillGap}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#456789] hover:text-[#142B45] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#747B73] hover:text-[#344536] cursor-pointer transition-colors"
             >
               <BarChart3 size={13} />
               <span>Skill Gap Analysis</span>
             </button>
             <span className="text-gray-300">&bull;</span>
-            <span className="text-xs font-medium text-[#142B45]">
+            <span className="text-xs font-medium text-[#344536]">
               Transition Roadmap
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <h2 className="text-lg font-bold text-[#142B45]">
+            <h2 className="text-lg font-bold text-[#344536]">
               {career.title}
             </h2>
-            <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F5F7FA] text-[#456789] border border-[#E8EDF3]">
+            <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FAFAF7] text-[#747B73] border border-[#E8EAE6]">
               {career.seniority_level} Level
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-[#456789]">
+            <span className="inline-flex items-center gap-1 text-xs text-[#747B73]">
               <Briefcase size={12} />
               {career.industry}
             </span>
@@ -547,7 +547,7 @@ export default function CareerTransitionRoadmapSection({
           <button
             onClick={() => fetchRoadmap(career.id, true)}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] cursor-pointer transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536] cursor-pointer transition-colors disabled:opacity-60"
             title="Regenerate roadmap based on latest translation"
           >
             <RefreshCw size={12} className={loading ? "animate-spin" : ""} />
@@ -558,13 +558,13 @@ export default function CareerTransitionRoadmapSection({
 
       {/* Advanced Pathway Banner (When 100% Demonstrated) */}
       {roadmap.is_advanced_pathway && (
-        <div className="bg-emerald-50 rounded-xl p-4 sm:p-5 border border-emerald-200 flex items-start gap-3.5">
-          <CheckCircle2 size={20} className="text-emerald-600 shrink-0 mt-0.5" />
+        <div className="bg-[#EDF1EA] rounded-xl p-4 sm:p-5 border border-[#D6DCD2] flex items-start gap-3.5">
+          <CheckCircle2 size={20} className="text-[#4B6043] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-emerald-950">
+            <h3 className="text-sm font-bold text-[#344536]">
               Outstanding Alignment &bull; Advanced Strategic Transition Pathway
             </h3>
-            <p className="text-xs text-emerald-900/90 leading-relaxed">
+            <p className="text-xs text-[#344536]/90 leading-relaxed">
               All core competencies and required skills for {career.title} are demonstrated in
               your translated profile. Your roadmap focuses on strategic executive positioning,
               peer network integration, and thought leadership.
@@ -574,8 +574,8 @@ export default function CareerTransitionRoadmapSection({
       )}
 
       {/* Roadmap Overview Card */}
-      <div className="bg-[#FAFCFF] rounded-xl p-4 sm:p-5 border border-[#E8EDF3] space-y-4">
-        <p className="text-xs leading-relaxed text-[#202B38]">
+      <div className="bg-[#EDF1EA] rounded-xl p-4 sm:p-5 border border-[#E8EAE6] space-y-4">
+        <p className="text-xs leading-relaxed text-[#252A25]">
           {roadmap.summary}
         </p>
 
@@ -586,7 +586,7 @@ export default function CareerTransitionRoadmapSection({
               Roadmap Progress
             </span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-base font-bold text-[#142B45]">
+              <span className="text-base font-bold text-[#344536]">
                 {overallPercentage}%
               </span>
               <span className="text-[10px] text-gray-400">completed</span>
@@ -598,7 +598,7 @@ export default function CareerTransitionRoadmapSection({
               Development Tasks
             </span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-base font-bold text-[#142B45]">
+              <span className="text-base font-bold text-[#344536]">
                 {completedTasksCount}
               </span>
               <span className="text-[10px] text-gray-400">of {totalTasks} done</span>
@@ -610,7 +610,7 @@ export default function CareerTransitionRoadmapSection({
               Target Timeline
             </span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-base font-bold text-[#142B45]">
+              <span className="text-base font-bold text-[#344536]">
                 ~{roadmap.estimated_total_weeks}
               </span>
               <span className="text-[10px] text-gray-400">weeks total</span>
@@ -622,7 +622,7 @@ export default function CareerTransitionRoadmapSection({
               Remaining Tasks
             </span>
             <div className="flex items-baseline gap-1 mt-1">
-              <span className="text-base font-bold text-[#C5A059]">
+              <span className="text-base font-bold text-[#4B6043]">
                 {remainingTasksCount}
               </span>
               <span className="text-[10px] text-gray-400">to complete</span>
@@ -634,7 +634,7 @@ export default function CareerTransitionRoadmapSection({
         <div className="space-y-1.5 pt-1">
           <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden flex">
             <div
-              className="bg-emerald-600 h-2 transition-all duration-300"
+              className="bg-[#87977A] h-2 transition-all duration-300"
               style={{ width: `${overallPercentage}%` }}
               title={`Completed: ${overallPercentage}%`}
             />
@@ -652,10 +652,10 @@ export default function CareerTransitionRoadmapSection({
       {/* Milestones and Phased Task Sequence */}
       <div className="space-y-6 pt-2">
         <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#142B45]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#344536]">
             Transition Milestones ({roadmap.milestones.length})
           </h3>
-          <span className="text-[11px] text-[#456789]">
+          <span className="text-[11px] text-[#747B73]">
             Sequential execution recommended to build foundational capability
           </span>
         </div>
@@ -685,34 +685,34 @@ export default function CareerTransitionRoadmapSection({
               <div
                 key={milestone.milestone_number}
                 className="rounded-xl border bg-white overflow-hidden"
-                style={{ borderColor: "#E8EDF3" }}
+                style={{ borderColor: "#E8EAE6" }}
               >
                 {/* Milestone Header Banner */}
-                <div className="p-4 sm:p-5 bg-[#FAFCFF] border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-4 sm:p-5 bg-[#EDF1EA] border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#142B45] text-white">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#344536] text-white">
                         Milestone {milestone.milestone_number}
                       </span>
-                      <h4 className="text-sm font-bold text-[#142B45]">
+                      <h4 className="text-sm font-bold text-[#344536]">
                         {milestone.title}
                       </h4>
                     </div>
-                    <p className="text-xs text-[#456789] leading-snug">
+                    <p className="text-xs text-[#747B73] leading-snug">
                       {milestone.objective}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#456789] bg-white px-2.5 py-1 rounded-md border border-gray-200">
-                      <Calendar size={12} className="text-[#C5A059]" />
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#747B73] bg-white px-2.5 py-1 rounded-md border border-gray-200">
+                      <Calendar size={12} className="text-[#4B6043]" />
                       {milestone.target_timeline}
                     </span>
 
                     <span
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold border ${
                         isMilestoneCompleted
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                          ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           : isMilestoneInProgress
                           ? "bg-blue-50 text-blue-800 border-blue-200"
                           : "bg-gray-100 text-gray-700 border-gray-200"
@@ -720,7 +720,7 @@ export default function CareerTransitionRoadmapSection({
                     >
                       {isMilestoneCompleted ? (
                         <>
-                          <CheckCircle2 size={12} className="text-emerald-600" />
+                          <CheckCircle2 size={12} className="text-[#4B6043]" />
                           <span>Completed ({milestoneDoneCount}/{milestoneTasks.length})</span>
                         </>
                       ) : isMilestoneInProgress ? (
@@ -754,7 +754,7 @@ export default function CareerTransitionRoadmapSection({
                         key={task.id}
                         className={`rounded-xl p-4 border transition-all ${
                           isDone
-                            ? "bg-emerald-50/20 border-emerald-200"
+                            ? "bg-[#EDF1EA]/20 border-[#D6DCD2]"
                             : isWorking
                             ? "bg-blue-50/20 border-blue-200"
                             : "bg-white border-gray-200"
@@ -764,7 +764,7 @@ export default function CareerTransitionRoadmapSection({
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h5 className="text-xs font-bold text-[#142B45]">
+                              <h5 className="text-xs font-bold text-[#344536]">
                                 {task.skill_name}
                               </h5>
 
@@ -772,7 +772,7 @@ export default function CareerTransitionRoadmapSection({
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
                                   task.priority === "High"
-                                    ? "bg-amber-50 text-amber-900 border-amber-300"
+                                    ? "bg-[#F5F6F3] text-[#344536] border-[#B8C4B0]"
                                     : task.priority === "Medium"
                                     ? "bg-blue-50 text-blue-900 border-blue-200"
                                     : "bg-slate-100 text-slate-700 border-slate-200"
@@ -792,7 +792,7 @@ export default function CareerTransitionRoadmapSection({
                           </div>
 
                           {/* Task Progress Selector */}
-                          <div className="flex items-center gap-1 shrink-0 bg-[#F5F7FA] p-1 rounded-lg border border-gray-200">
+                          <div className="flex items-center gap-1 shrink-0 bg-[#FAFAF7] p-1 rounded-lg border border-gray-200">
                             {(["Not Started", "In Progress", "Completed"] as TaskStatus[]).map(
                               (statusOption) => {
                                 const isSelected = currentStatus === statusOption;
@@ -804,9 +804,9 @@ export default function CareerTransitionRoadmapSection({
                                     className={`px-2.5 py-1 rounded text-[10px] font-semibold transition-all cursor-pointer ${
                                       isSelected
                                         ? statusOption === "Completed"
-                                          ? "bg-emerald-600 text-white shadow-xs"
+                                          ? "bg-[#87977A] text-white shadow-xs"
                                           : statusOption === "In Progress"
-                                          ? "bg-[#142B45] text-white shadow-xs"
+                                          ? "bg-[#344536] text-white shadow-xs"
                                           : "bg-white text-gray-800 shadow-xs border border-gray-200"
                                         : "text-gray-500 hover:text-gray-800"
                                     }`}
@@ -823,8 +823,8 @@ export default function CareerTransitionRoadmapSection({
                         </div>
 
                         {/* Recommended Action Box */}
-                        <div className="mt-3 bg-[#FAFCFF] rounded-lg p-3 border border-gray-100 space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#142B45] block">
+                        <div className="mt-3 bg-[#EDF1EA] rounded-lg p-3 border border-gray-100 space-y-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#344536] block">
                             Recommended Learning Action
                           </span>
                           <p className="text-xs text-gray-800 leading-relaxed">
@@ -846,13 +846,13 @@ export default function CareerTransitionRoadmapSection({
                                 >
                                   <div className="flex items-center gap-1.5">
                                     {res.category === "Professional Certification" ? (
-                                      <Award size={12} className="text-[#C5A059] shrink-0" />
+                                      <Award size={12} className="text-[#4B6043] shrink-0" />
                                     ) : res.category === "Practical Project" ? (
                                       <FileCheck size={12} className="text-blue-600 shrink-0" />
                                     ) : (
-                                      <BookOpen size={12} className="text-[#142B45] shrink-0" />
+                                      <BookOpen size={12} className="text-[#344536] shrink-0" />
                                     )}
-                                    <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#F5F7FA] text-[#456789]">
+                                    <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#FAFAF7] text-[#747B73]">
                                       {res.category}
                                     </span>
                                   </div>

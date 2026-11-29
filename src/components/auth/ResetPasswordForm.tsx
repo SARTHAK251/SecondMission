@@ -59,14 +59,14 @@ export default function ResetPasswordForm() {
       <div className="text-center py-4 space-y-4">
         <div
           className="mx-auto h-14 w-14 rounded-full flex items-center justify-center"
-          style={{ backgroundColor: "#F0FDF4" }}
+          style={{ backgroundColor: "#EDF1EA" }}
         >
           <CheckCircle2 size={28} className="text-green-600" />
         </div>
-        <h2 className="text-xl font-bold" style={{ color: "#142B45" }}>
+        <h2 className="text-xl font-bold" style={{ color: "#344536" }}>
           Password Successfully Updated
         </h2>
-        <p className="text-sm leading-relaxed" style={{ color: "#456789" }}>
+        <p className="text-sm leading-relaxed" style={{ color: "#747B73" }}>
           Your SecondMission account credentials have been updated securely. You can now access your
           career transition dashboard.
         </p>
@@ -78,7 +78,7 @@ export default function ResetPasswordForm() {
               router.refresh();
             }}
             className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold text-white shadow-sm hover:opacity-95 transition-opacity"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             Go to Dashboard
             <ArrowRight size={16} />
@@ -96,9 +96,9 @@ export default function ResetPasswordForm() {
           role="alert"
           className="rounded-lg p-3 text-xs flex items-start gap-2.5 border"
           style={{
-            backgroundColor: "#FEF2F2",
-            borderColor: "#FCA5A5",
-            color: "#991B1B",
+            backgroundColor: "#F5F6F3",
+            borderColor: "#C9CEC6",
+            color: "#344536",
           }}
         >
           <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
@@ -111,7 +111,7 @@ export default function ResetPasswordForm() {
         <label
           htmlFor="newPassword"
           className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-          style={{ color: "#142B45" }}
+          style={{ color: "#344536" }}
         >
           New Password (min. 8 characters)
         </label>
@@ -128,8 +128,8 @@ export default function ResetPasswordForm() {
             placeholder="Enter your new password"
             className="w-full px-3.5 py-2.5 pr-10 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
-              borderColor: "#DCE4EF",
-              color: "#202B38",
+              borderColor: "#E8EAE6",
+              color: "#252A25",
               backgroundColor: "#FFFFFF",
             }}
           />
@@ -150,7 +150,7 @@ export default function ResetPasswordForm() {
         <label
           htmlFor="confirmNewPassword"
           className="block text-xs font-semibold uppercase tracking-wider mb-1.5"
-          style={{ color: "#142B45" }}
+          style={{ color: "#344536" }}
         >
           Confirm New Password
         </label>
@@ -167,8 +167,8 @@ export default function ResetPasswordForm() {
             placeholder="Re-enter your new password"
             className="w-full px-3.5 py-2.5 pr-10 rounded-lg border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
-              borderColor: "#DCE4EF",
-              color: "#202B38",
+              borderColor: "#E8EAE6",
+              color: "#252A25",
               backgroundColor: "#FFFFFF",
             }}
           />
@@ -190,7 +190,7 @@ export default function ResetPasswordForm() {
         disabled={loading}
         className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-semibold text-white transition-all shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{
-          backgroundColor: "#142B45",
+          backgroundColor: "#344536",
         }}
       >
         {loading ? (
@@ -207,7 +207,7 @@ export default function ResetPasswordForm() {
         <Link
           href="/login"
           className="text-xs font-medium hover:underline transition-colors"
-          style={{ color: "#456789" }}
+          style={{ color: "#747B73" }}
         >
           Remember your old password? Sign in
         </Link>

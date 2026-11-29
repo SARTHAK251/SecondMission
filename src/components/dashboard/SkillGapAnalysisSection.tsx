@@ -244,24 +244,24 @@ export default function SkillGapAnalysisSection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div
               className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
-              style={{ backgroundColor: "#F5F7FA" }}
+              style={{ backgroundColor: "#FAFAF7" }}
             >
-              <BarChart3 size={20} style={{ color: "#456789" }} />
+              <BarChart3 size={20} style={{ color: "#747B73" }} />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+                <h2 className="text-base font-bold" style={{ color: "#344536" }}>
                   Skill Gap Analysis
                 </h2>
                 <span
                   className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                  style={{ backgroundColor: "#F5F7FA", color: "#456789" }}
+                  style={{ backgroundColor: "#FAFAF7", color: "#747B73" }}
                 >
                   <Lock size={10} />
                   Locked
@@ -269,7 +269,7 @@ export default function SkillGapAnalysisSection({
               </div>
               <p
                 className="text-xs leading-relaxed max-w-2xl"
-                style={{ color: "#456789" }}
+                style={{ color: "#747B73" }}
               >
                 Complete your veteran profile to activate in-depth skill gap
                 analyses. We mathematically compare your translated military
@@ -282,7 +282,7 @@ export default function SkillGapAnalysisSection({
           <Link
             href="/onboarding"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95 shrink-0"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             <span>Complete Onboarding</span>
             <ArrowRight size={14} />
@@ -299,47 +299,47 @@ export default function SkillGapAnalysisSection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-5"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
           <div
             className="h-9 w-9 rounded-lg flex items-center justify-center"
-            style={{ backgroundColor: "#F5F7FA" }}
+            style={{ backgroundColor: "#FAFAF7" }}
           >
-            <BarChart3 size={18} style={{ color: "#142B45" }} />
+            <BarChart3 size={18} style={{ color: "#344536" }} />
           </div>
           <div>
-            <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+            <h2 className="text-base font-bold" style={{ color: "#344536" }}>
               Civilian Skill Gap Analysis
             </h2>
-            <p className="text-xs" style={{ color: "#456789" }}>
+            <p className="text-xs" style={{ color: "#747B73" }}>
               Detailed competency-by-competency breakdown of demonstrated skills and development pathways.
             </p>
           </div>
         </div>
 
-        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#FAFCFF] space-y-3">
+        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#EDF1EA] space-y-3">
           <div
             className="h-12 w-12 rounded-full mx-auto flex items-center justify-center"
-            style={{ backgroundColor: "#F0F4F8" }}
+            style={{ backgroundColor: "#EDF1EA" }}
           >
-            <Target size={20} style={{ color: "#C5A059" }} />
+            <Target size={20} style={{ color: "#4B6043" }} />
           </div>
-          <h3 className="text-sm font-bold" style={{ color: "#142B45" }}>
+          <h3 className="text-sm font-bold" style={{ color: "#344536" }}>
             Select a Recommended Career to View Skill Gap
           </h3>
           <p
             className="text-xs leading-relaxed max-w-lg mx-auto"
-            style={{ color: "#456789" }}
+            style={{ color: "#747B73" }}
           >
-            Click <strong className="text-[#142B45]">View Skill Gap Analysis</strong> on any role in the
+            Click <strong className="text-[#344536]">View Skill Gap Analysis</strong> on any role in the
             Civilian Career Pathways section above to inspect your demonstrated competencies,
             uncover areas for targeted assessment, and review opportunities for civilian credentialing.
           </p>
           <div className="pt-2">
             <button
               onClick={handleBackToRecommendations}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#142B45] hover:opacity-95 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[#344536] hover:opacity-95 cursor-pointer shadow-xs"
             >
               <Compass size={13} />
               <span>Browse Career Recommendations</span>
@@ -357,10 +357,10 @@ export default function SkillGapAnalysisSection({
     return (
       <div
         className="bg-white rounded-2xl p-8 border shadow-xs flex flex-col items-center justify-center text-center space-y-3"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
-        <Loader2 className="animate-spin" size={24} style={{ color: "#C5A059" }} />
-        <p className="text-xs font-medium" style={{ color: "#456789" }}>
+        <Loader2 className="animate-spin" size={24} style={{ color: "#4B6043" }} />
+        <p className="text-xs font-medium" style={{ color: "#747B73" }}>
           Evaluating competencies and grounded evidence for selected career...
         </p>
       </div>
@@ -374,28 +374,28 @@ export default function SkillGapAnalysisSection({
     return (
       <div
         className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-5"
-        style={{ borderColor: "#E8EDF3" }}
+        style={{ borderColor: "#E8EAE6" }}
       >
         <div className="flex items-center justify-between border-b border-gray-100 pb-4">
           <div className="flex items-center gap-3">
             <div
               className="h-9 w-9 rounded-lg flex items-center justify-center"
-              style={{ backgroundColor: "#F5F7FA" }}
+              style={{ backgroundColor: "#FAFAF7" }}
             >
-              <BarChart3 size={18} style={{ color: "#142B45" }} />
+              <BarChart3 size={18} style={{ color: "#344536" }} />
             </div>
             <div>
-              <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+              <h2 className="text-base font-bold" style={{ color: "#344536" }}>
                 Skill Gap Analysis
               </h2>
-              <p className="text-xs" style={{ color: "#456789" }}>
+              <p className="text-xs" style={{ color: "#747B73" }}>
                 Competency evaluation service notice
               </p>
             </div>
           </div>
           <button
             onClick={handleBackToRecommendations}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#456789] hover:text-[#142B45]"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#747B73] hover:text-[#344536]"
           >
             <ArrowLeft size={13} />
             <span>Back to Recommendations</span>
@@ -404,11 +404,11 @@ export default function SkillGapAnalysisSection({
 
         <div
           role="alert"
-          className="rounded-xl p-4 border flex items-start gap-3 bg-amber-50 border-amber-200 text-amber-900 text-xs shadow-xs"
+          className="rounded-xl p-4 border flex items-start gap-3 bg-[#F5F6F3] border-[#D6DCD2] text-[#344536] text-xs shadow-xs"
         >
-          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600" />
+          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-[#4B6043]" />
           <div className="flex-1 space-y-1">
-            <p className="font-semibold text-amber-950">
+            <p className="font-semibold text-[#344536]">
               Unable to Complete Skill Gap Analysis
             </p>
             <p className="leading-relaxed">{error}</p>
@@ -416,7 +416,7 @@ export default function SkillGapAnalysisSection({
               <div className="pt-2">
                 <a
                   href="#skill-translation"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#142B45] hover:opacity-95"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#344536] hover:opacity-95"
                 >
                   <Sparkles size={12} />
                   <span>Go to Military Skill Translation</span>
@@ -430,7 +430,7 @@ export default function SkillGapAnalysisSection({
           {selectedCareerId && (
             <button
               onClick={() => fetchAnalysis(selectedCareerId, true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536] cursor-pointer"
             >
               <RefreshCw size={13} />
               <span>Retry Analysis</span>
@@ -442,7 +442,7 @@ export default function SkillGapAnalysisSection({
               setAnalysisData(null);
               setError(null);
             }}
-            className="text-xs font-semibold text-[#456789] hover:underline"
+            className="text-xs font-semibold text-[#747B73] hover:underline"
           >
             Clear Selection
           </button>
@@ -468,7 +468,7 @@ export default function SkillGapAnalysisSection({
   return (
     <div
       className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-6"
-      style={{ borderColor: "#E8EDF3" }}
+      style={{ borderColor: "#E8EAE6" }}
     >
       {/* Navigation & Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-5">
@@ -476,24 +476,24 @@ export default function SkillGapAnalysisSection({
           <div className="flex items-center gap-2">
             <button
               onClick={handleBackToRecommendations}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#456789] hover:text-[#142B45] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#747B73] hover:text-[#344536] cursor-pointer transition-colors"
             >
               <ArrowLeft size={13} />
               <span>Back to Pathways</span>
             </button>
             <span className="text-gray-300">&bull;</span>
-            <span className="text-xs font-medium text-[#456789]">
+            <span className="text-xs font-medium text-[#747B73]">
               Skill Gap Analysis
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <h2 className="text-lg font-bold text-[#142B45]">
+            <h2 className="text-lg font-bold text-[#344536]">
               {career.title}
             </h2>
-            <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F5F7FA] text-[#456789] border border-[#E8EDF3]">
+            <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FAFAF7] text-[#747B73] border border-[#E8EAE6]">
               {career.seniority_level} Level
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-[#456789]">
+            <span className="inline-flex items-center gap-1 text-xs text-[#747B73]">
               <Briefcase size={12} />
               {career.industry}
             </span>
@@ -512,7 +512,7 @@ export default function SkillGapAnalysisSection({
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white transition-opacity hover:opacity-95 shadow-xs cursor-pointer"
-            style={{ backgroundColor: "#142B45" }}
+            style={{ backgroundColor: "#344536" }}
           >
             <Compass size={12} />
             <span>View Transition Roadmap</span>
@@ -522,7 +522,7 @@ export default function SkillGapAnalysisSection({
           <button
             onClick={() => fetchAnalysis(career.id, true)}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] cursor-pointer transition-colors disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536] cursor-pointer transition-colors disabled:opacity-60"
             title="Re-run analysis against latest translated profile"
           >
             <RefreshCw size={12} className={loading ? "animate-spin" : ""} />
@@ -532,8 +532,8 @@ export default function SkillGapAnalysisSection({
       </div>
 
       {/* Career Summary & Profile Alignment Banner */}
-      <div className="bg-[#FAFCFF] rounded-xl p-4 sm:p-5 border border-[#E8EDF3] space-y-4">
-        <p className="text-xs leading-relaxed text-[#202B38]">
+      <div className="bg-[#EDF1EA] rounded-xl p-4 sm:p-5 border border-[#E8EAE6] space-y-4">
+        <p className="text-xs leading-relaxed text-[#252A25]">
           {career.summary}
         </p>
 
@@ -541,12 +541,12 @@ export default function SkillGapAnalysisSection({
         <div className="space-y-2 pt-1 border-t border-gray-100">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-[#142B45]">Profile Alignment:</span>
-              <span className="font-bold text-sm" style={{ color: "#C5A059" }}>
+              <span className="font-bold text-[#344536]">Profile Alignment:</span>
+              <span className="font-bold text-sm" style={{ color: "#4B6043" }}>
                 {readinessPct}%
               </span>
             </div>
-            <span className="text-[11px] text-[#456789]">
+            <span className="text-[11px] text-[#747B73]">
               {demonstratedCount} of {totalReqs} requirements demonstrated
             </span>
           </div>
@@ -554,12 +554,12 @@ export default function SkillGapAnalysisSection({
           {/* Progress Bar */}
           <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden flex">
             <div
-              className="bg-emerald-600 h-2 transition-all duration-500"
+              className="bg-[#87977A] h-2 transition-all duration-500"
               style={{ width: `${(demonstratedCount / totalReqs) * 100}%` }}
               title={`Demonstrated: ${demonstratedCount}`}
             />
             <div
-              className="bg-amber-400 h-2 transition-all duration-500"
+              className="bg-[#B8C4B0] h-2 transition-all duration-500"
               style={{ width: `${(needsAssessmentCount / totalReqs) * 100}%` }}
               title={`Needs Assessment: ${needsAssessmentCount}`}
             />
@@ -586,20 +586,20 @@ export default function SkillGapAnalysisSection({
           onClick={() => setFilter(filter === "demonstrated" ? "all" : "demonstrated")}
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             filter === "demonstrated"
-              ? "ring-2 ring-emerald-500 bg-emerald-50/60 border-emerald-300"
-              : "bg-white hover:bg-emerald-50/30 border-gray-200"
+              ? "ring-2 ring-[#87977A] bg-[#EDF1EA]/60 border-[#B8C4B0]"
+              : "bg-white hover:bg-[#EDF1EA]/30 border-gray-200"
           }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 size={16} className="text-emerald-600" />
-              <span className="text-xs font-bold text-emerald-900">Demonstrated</span>
+              <CheckCircle2 size={16} className="text-[#4B6043]" />
+              <span className="text-xs font-bold text-[#344536]">Demonstrated</span>
             </div>
-            <span className="text-base font-bold text-emerald-800">
+            <span className="text-base font-bold text-[#344536]">
               {demonstratedCount}
             </span>
           </div>
-          <p className="text-[11px] text-emerald-800/80 mt-1.5 leading-snug">
+          <p className="text-[11px] text-[#344536]/80 mt-1.5 leading-snug">
             Direct evidence demonstrated in your translated profile.
           </p>
         </div>
@@ -609,20 +609,20 @@ export default function SkillGapAnalysisSection({
           onClick={() => setFilter(filter === "needs_assessment" ? "all" : "needs_assessment")}
           className={`p-4 rounded-xl border transition-all cursor-pointer ${
             filter === "needs_assessment"
-              ? "ring-2 ring-amber-500 bg-amber-50/60 border-amber-300"
-              : "bg-white hover:bg-amber-50/30 border-gray-200"
+              ? "ring-2 ring-[#87977A] bg-[#F5F6F3]/60 border-[#B8C4B0]"
+              : "bg-white hover:bg-[#F5F6F3]/30 border-gray-200"
           }`}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <HelpCircle size={16} className="text-amber-600" />
-              <span className="text-xs font-bold text-amber-900">Needs Assessment</span>
+              <HelpCircle size={16} className="text-[#4B6043]" />
+              <span className="text-xs font-bold text-[#344536]">Needs Assessment</span>
             </div>
-            <span className="text-base font-bold text-amber-800">
+            <span className="text-base font-bold text-[#344536]">
               {needsAssessmentCount}
             </span>
           </div>
-          <p className="text-[11px] text-amber-800/80 mt-1.5 leading-snug">
+          <p className="text-[11px] text-[#344536]/80 mt-1.5 leading-snug">
             Partial or related background identified; assessment recommended.
           </p>
         </div>
@@ -655,13 +655,13 @@ export default function SkillGapAnalysisSection({
       <div className="space-y-4 pt-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-3">
           <div className="flex items-center gap-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#142B45]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#344536]">
               Requirement Breakdown ({filteredRequirements.length})
             </h3>
             {filter !== "all" && (
               <button
                 onClick={() => setFilter("all")}
-                className="text-[11px] font-semibold text-[#456789] hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-[#747B73] hover:underline cursor-pointer"
               >
                 (Show All)
               </button>
@@ -671,7 +671,7 @@ export default function SkillGapAnalysisSection({
           <div className="flex items-center gap-2 text-xs">
             <button
               onClick={toggleExpandAll}
-              className="text-[11px] font-semibold text-[#456789] hover:text-[#142B45] cursor-pointer"
+              className="text-[11px] font-semibold text-[#747B73] hover:text-[#344536] cursor-pointer"
             >
               {expandedIds.size === analysis.requirements.length
                 ? "Collapse All"
@@ -691,7 +691,7 @@ export default function SkillGapAnalysisSection({
               <div
                 key={req.id}
                 className="rounded-xl border transition-all bg-white"
-                style={{ borderColor: "#E8EDF3" }}
+                style={{ borderColor: "#E8EAE6" }}
               >
                 {/* Requirement Header Bar */}
                 <div
@@ -702,9 +702,9 @@ export default function SkillGapAnalysisSection({
                     {/* Classification Icon */}
                     <div className="shrink-0">
                       {isDemonstrated ? (
-                        <CheckCircle2 size={16} className="text-emerald-600" />
+                        <CheckCircle2 size={16} className="text-[#4B6043]" />
                       ) : isNeedsAssessment ? (
-                        <HelpCircle size={16} className="text-amber-600" />
+                        <HelpCircle size={16} className="text-[#4B6043]" />
                       ) : (
                         <Compass size={16} className="text-slate-500" />
                       )}
@@ -712,7 +712,7 @@ export default function SkillGapAnalysisSection({
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-[#142B45] truncate">
+                        <span className="text-xs font-bold text-[#344536] truncate">
                           {req.requirement_name}
                         </span>
                         <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">
@@ -729,9 +729,9 @@ export default function SkillGapAnalysisSection({
                     <span
                       className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border ${
                         isDemonstrated
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                          ? "bg-[#EDF1EA] text-[#344536] border-[#D6DCD2]"
                           : isNeedsAssessment
-                          ? "bg-amber-50 text-amber-800 border-amber-200"
+                          ? "bg-[#F5F6F3] text-[#344536] border-[#D6DCD2]"
                           : "bg-slate-100 text-slate-700 border-slate-200"
                       }`}
                     >
@@ -754,7 +754,7 @@ export default function SkillGapAnalysisSection({
 
                 {/* Collapsible Details Panel */}
                 {isExpanded && (
-                  <div className="px-4 pb-4 pt-1 border-t border-gray-100 space-y-3 bg-[#FAFCFF] rounded-b-xl text-xs">
+                  <div className="px-4 pb-4 pt-1 border-t border-gray-100 space-y-3 bg-[#EDF1EA] rounded-b-xl text-xs">
                     {/* Grounded Explanation */}
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 block mb-0.5">
@@ -780,7 +780,7 @@ export default function SkillGapAnalysisSection({
                     {/* Supporting Grounded Evidence Quote */}
                     {req.evidence_quote && (
                       <div className="bg-white rounded-lg p-3 border border-gray-200 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[#C5A059]">
+                        <div className="flex items-center gap-1.5 text-[#4B6043]">
                           <Quote size={12} />
                           <span className="text-[10px] font-bold uppercase tracking-wider">
                             Supporting Service Evidence Quote
