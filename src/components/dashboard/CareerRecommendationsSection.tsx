@@ -1,0 +1,406 @@
+"use client";
+
+import React, { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
+import {
+  Target,
+  Briefcase,
+  CheckCircle2,
+  TrendingUp,
+  Compass,
+  Award,
+  RefreshCw,
+  Loader2,
+  AlertTriangle,
+  ArrowRight,
+  Lock,
+  Info,
+  Sparkles,
+} from "lucide-react";
+import type { CareerMatch } from "@/types/career";
+
+interface CareerRecommendationsSectionProps {
+  isOnboardingComplete: boolean;
+}
+
+export default function CareerRecommendationsSection({
+  isOnboardingComplete,
+}: CareerRecommendationsSectionProps) {
+  const [recommendations, setRecommendations] = useState<CareerMatch[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  const [requiresTranslation, setRequiresTranslation] = useState<boolean>(false);
+
+  // 1. Fetch recommendations from GET /api/careers/recommend
+  const fetchRecommendations = useCallback(async () => {
+    if (!isOnboardingComplete) return;
+
+    setLoading(true);
+    setError(null);
+    setRequiresTranslation(false);
+
+    try {
+      const res = await fetch("/api/careers/recommend", {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        const errorMsg = data?.error || "Failed to load career recommendations.";
+        setError(errorMsg);
+
+        // Check if error is due to missing skill translation
+        if (
+          errorMsg.toLowerCase().includes("skill translation") ||
+          errorMsg.toLowerCase().includes("translate")
+        ) {
+          setRequiresTranslation(true);
+        }
+        return;
+      }
+
+      if (data?.success && Array.isArray(data?.recommendations)) {
+        setRecommendations(data.recommendations);
+      } else {
+        setRecommendations([]);
+      }
+    } catch {
+      setError("Network error while connecting to career recommendation engine.");
+    } finally {
+      setLoading(false);
+    }
+  }, [isOnboardingComplete]);
+
+  // Single mount effect to avoid duplicate calls
+  useEffect(() => {
+    fetchRecommendations();
+  }, [fetchRecommendations]);
+
+  // State A: Incomplete Onboarding
+  if (!isOnboardingComplete) {
+    return (
+      <div
+        className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs"
+        style={{ borderColor: "#E8EDF3" }}
+      >
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div
+              className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: "#F5F7FA" }}
+            >
+              <Target size={20} style={{ color: "#456789" }} />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+                  Civilian Career Recommendations
+                </h2>
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                  style={{ backgroundColor: "#F5F7FA", color: "#456789" }}
+                >
+                  <Lock size={10} />
+                  Locked
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed max-w-2xl" style={{ color: "#456789" }}>
+                Complete your veteran profile to activate data-driven civilian career matching. We
+                mathematically match your military skills, educational background, and preferred
+                industries against corporate career roles.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/onboarding"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-bold text-white shadow-xs transition-opacity hover:opacity-95 shrink-0"
+            style={{ backgroundColor: "#142B45" }}
+          >
+            <span>Complete Onboarding</span>
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // State B: Loading
+  if (loading && recommendations.length === 0) {
+    return (
+      <div
+        className="bg-white rounded-2xl p-8 border shadow-xs flex flex-col items-center justify-center text-center space-y-3"
+        style={{ borderColor: "#E8EDF3" }}
+      >
+        <Loader2 className="animate-spin" size={24} style={{ color: "#C5A059" }} />
+        <p className="text-xs font-medium" style={{ color: "#456789" }}>
+          Calculating career matches against your translated skill profile...
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="bg-white rounded-2xl p-6 sm:p-8 border shadow-xs space-y-6"
+      style={{ borderColor: "#E8EDF3" }}
+    >
+      {/* Header bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-5">
+        <div>
+          <div className="flex items-center gap-2.5 mb-1">
+            <div
+              className="h-9 w-9 rounded-lg flex items-center justify-center"
+              style={{ backgroundColor: "#F5F7FA" }}
+            >
+              <Target size={18} style={{ color: "#142B45" }} />
+            </div>
+            <div>
+              <h2 className="text-base font-bold" style={{ color: "#142B45" }}>
+                Civilian Career Pathways
+              </h2>
+              <p className="text-xs" style={{ color: "#456789" }}>
+                Deterministic career matching based on demonstrated skills, education, and target preferences
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={fetchRecommendations}
+            disabled={loading}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] transition-colors disabled:opacity-60 cursor-pointer"
+          >
+            <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
+            <span>Refresh Matches</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Error / Prerequisite Alert */}
+      {error && (
+        <div
+          role="alert"
+          className="rounded-xl p-4 border flex items-start gap-3 bg-amber-50 border-amber-200 text-amber-900 text-xs shadow-xs"
+        >
+          <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600" />
+          <div className="flex-1 space-y-1">
+            <p className="font-semibold text-amber-950">Career Matching Notice</p>
+            <p className="leading-relaxed">{error}</p>
+            {requiresTranslation && (
+              <div className="pt-2">
+                <a
+                  href="#skill-translation"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#142B45] hover:opacity-95"
+                >
+                  <Sparkles size={12} />
+                  <span>Translate Military Skills First</span>
+                </a>
+              </div>
+            )}
+          </div>
+          <button
+            onClick={() => setError(null)}
+            className="text-amber-700 hover:text-amber-900 text-[11px] font-semibold ml-2 cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Empty State: No matches meeting >= 60 threshold */}
+      {!loading && !error && recommendations.length === 0 && (
+        <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center bg-[#FAFCFF] space-y-3">
+          <div
+            className="h-12 w-12 rounded-full mx-auto flex items-center justify-center"
+            style={{ backgroundColor: "#F0F4F8" }}
+          >
+            <Compass size={20} style={{ color: "#C5A059" }} />
+          </div>
+          <h3 className="text-sm font-bold" style={{ color: "#142B45" }}>
+            No Direct Career Matches Found
+          </h3>
+          <p className="text-xs leading-relaxed max-w-lg mx-auto" style={{ color: "#456789" }}>
+            We could not identify civilian careers meeting the minimum 60% alignment score with your
+            current profile. Updating your preferred roles or enriching your military duties in the
+            Skill Translation section will expand matching opportunities.
+          </p>
+          <div className="pt-2 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/onboarding?edit=true"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#142B45] hover:opacity-95"
+            >
+              <span>Update Career Preferences</span>
+            </Link>
+            <a
+              href="#skill-translation"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45]"
+            >
+              <span>Review Skill Translation</span>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Recommendations List (Up to 5) */}
+      {recommendations.length > 0 && (
+        <div className="space-y-5">
+          <div className="flex items-center justify-between">
+            <h3
+              className="text-xs font-bold uppercase tracking-wider"
+              style={{ color: "#142B45" }}
+            >
+              Top Recommended Roles ({recommendations.length})
+            </h3>
+            <span className="text-[11px] text-[#456789]">
+              Ranked mathematically by skill, education, and target alignment
+            </span>
+          </div>
+
+          <div className="space-y-4">
+            {recommendations.map((match) => {
+              const { career, match_score, match_tier, matched_skills, matched_certifications, bridge_skills, reasons } = match;
+
+              // Tier styling helper
+              const isDirectMatch = match_tier === "Direct Match";
+              const isStrongPathway = match_tier === "Strong Pathway";
+
+              return (
+                <div
+                  key={career.id}
+                  className="bg-white rounded-xl p-5 sm:p-6 border transition-all hover:shadow-md space-y-4"
+                  style={{ borderColor: "#E8EDF3" }}
+                >
+                  {/* Top line: Role, Seniority, Industry, Match Score */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-base font-bold text-[#142B45]">
+                          {career.title}
+                        </h4>
+                        <span
+                          className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#F5F7FA] text-[#456789] border border-[#E8EDF3]"
+                        >
+                          {career.seniority_level} Level
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-[#456789]">
+                        <Briefcase size={13} className="shrink-0" />
+                        <span className="font-medium">{career.industry}</span>
+                      </div>
+                    </div>
+
+                    {/* Match Score & Tier Badge */}
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
+                          isDirectMatch
+                            ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                            : isStrongPathway
+                            ? "bg-blue-50 text-blue-800 border-blue-200"
+                            : "bg-amber-50 text-amber-800 border-amber-200"
+                        }`}
+                      >
+                        {isDirectMatch ? (
+                          <CheckCircle2 size={14} className="text-emerald-600" />
+                        ) : isStrongPathway ? (
+                          <TrendingUp size={14} className="text-blue-600" />
+                        ) : (
+                          <Compass size={14} className="text-amber-600" />
+                        )}
+                        <span>{match_score}% Match &bull; {match_tier}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Summary */}
+                  <p className="text-xs leading-relaxed text-[#202B38]">
+                    {career.summary}
+                  </p>
+
+                  {/* Why this matches: Programmatic reasons */}
+                  {reasons && reasons.length > 0 && (
+                    <div className="bg-[#F8FAFC] rounded-lg p-3.5 border border-[#E8EDF3] space-y-1.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#142B45]">
+                        Match Analysis
+                      </p>
+                      <ul className="space-y-1 text-xs text-[#142B45]">
+                        {reasons.map((reason, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="text-[#C5A059] font-bold">&bull;</span>
+                            <span className="leading-relaxed">{reason}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Skills Grid: Demonstrated vs Bridge Skills */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                    {/* Demonstrated Skills */}
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-1.5">
+                        <CheckCircle2 size={13} className="text-emerald-600" />
+                        <span className="text-xs font-bold text-[#142B45]">
+                          Demonstrated Skills ({matched_skills.length})
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {matched_skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F0FDF4] text-[#166534] border border-emerald-100"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                        {matched_certifications && matched_certifications.length > 0 && (
+                          matched_certifications.map((cert) => (
+                            <span
+                              key={cert}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-[#FEFCE8] text-[#854D0E] border border-amber-200"
+                            >
+                              <Award size={10} className="text-amber-600" />
+                              {cert}
+                            </span>
+                          ))
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Bridge Skills / Development Opportunities */}
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-1.5">
+                        <TrendingUp size={13} className="text-[#456789]" />
+                        <span className="text-xs font-bold text-[#142B45]">
+                          Development Opportunities ({bridge_skills.length})
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {bridge_skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#F5F7FA] text-[#456789] border border-gray-200"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-[10px] text-gray-500 flex items-start gap-1 pt-0.5">
+                        <Info size={11} className="shrink-0 mt-0.5 text-gray-400" />
+                        <span>Bridge skills are development opportunities to accelerate advancement, not confirmed deficiencies.</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
