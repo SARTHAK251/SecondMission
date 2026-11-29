@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Compass,
   CheckCircle2,
@@ -30,6 +31,11 @@ import type {
   TaskStatus,
   RoadmapMilestone,
 } from "@/types/roadmap";
+import {
+  calculateRoadmapProgress,
+  loadStoredTaskStatuses,
+  saveStoredTaskStatuses,
+} from "@/lib/roadmap/progress";
 
 interface RoadmapApiResponse {
   success: boolean;
@@ -51,64 +57,12 @@ interface CareerTransitionRoadmapSectionProps {
   initialCareerId?: string | null;
 }
 
-const VALID_STATUSES: TaskStatus[] = ["Not Started", "In Progress", "Completed"];
-
-/**
- * Validates and safely loads user task statuses from browser localStorage.
- * Scoped strictly to authenticated user.id and careerId.
- */
-function loadStoredTaskStatuses(
-  userId: string,
-  careerId: string
-): Record<string, TaskStatus> {
-  if (typeof window === "undefined" || !userId || !careerId) return {};
-
-  try {
-    const storageKey = `sm_roadmap_progress_${userId}_${careerId}`;
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return {};
-
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return {};
-    }
-
-    const validated: Record<string, TaskStatus> = {};
-    for (const [taskId, status] of Object.entries(parsed)) {
-      if (typeof taskId === "string" && VALID_STATUSES.includes(status as TaskStatus)) {
-        validated[taskId] = status as TaskStatus;
-      }
-    }
-    return validated;
-  } catch {
-    // Malformed JSON or localStorage access restricted
-    return {};
-  }
-}
-
-/**
- * Safely persists task statuses in browser localStorage.
- */
-function saveStoredTaskStatuses(
-  userId: string,
-  careerId: string,
-  statuses: Record<string, TaskStatus>
-) {
-  if (typeof window === "undefined" || !userId || !careerId) return;
-
-  try {
-    const storageKey = `sm_roadmap_progress_${userId}_${careerId}`;
-    localStorage.setItem(storageKey, JSON.stringify(statuses));
-  } catch {
-    // Quota exceeded or disabled
-  }
-}
-
 export default function CareerTransitionRoadmapSection({
   isOnboardingComplete,
   userId,
   initialCareerId = null,
 }: CareerTransitionRoadmapSectionProps) {
+  const router = useRouter();
   const [selectedCareerId, setSelectedCareerId] = useState<string | null>(
     initialCareerId
   );
@@ -194,30 +148,6 @@ export default function CareerTransitionRoadmapSection({
     [isOnboardingComplete, userId]
   );
 
-  // Listen for selection event from recommendations or skill gap section
-  useEffect(() => {
-    const handleSelectEvent = (event: Event) => {
-      const customEvent = event as CustomEvent<{ careerId: string }>;
-      const targetId = customEvent.detail?.careerId;
-      if (targetId) {
-        setSelectedCareerId(targetId);
-        fetchRoadmap(targetId);
-      }
-    };
-
-    window.addEventListener(
-      "select-career-roadmap",
-      handleSelectEvent as EventListener
-    );
-
-    return () => {
-      window.removeEventListener(
-        "select-career-roadmap",
-        handleSelectEvent as EventListener
-      );
-    };
-  }, [fetchRoadmap]);
-
   // Handle initial career selection
   useEffect(() => {
     if (initialCareerId) {
@@ -244,21 +174,19 @@ export default function CareerTransitionRoadmapSection({
     });
   };
 
-  // Scroll helpers
+  // Return to recommendations while retaining the current career selection.
   const handleBackToRecommendations = () => {
-    const el = document.getElementById("career-recommendations-section");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    const query = selectedCareerId
+      ? `?careerId=${encodeURIComponent(selectedCareerId)}`
+      : "";
+    router.push(`/dashboard/careers${query}`);
   };
 
   const handleOpenSkillGap = () => {
     if (!selectedCareerId) return;
-    window.dispatchEvent(
-      new CustomEvent("select-career-skill-gap", {
-        detail: { careerId: selectedCareerId },
-      })
+    router.push(
+      `/dashboard/skill-gap?careerId=${encodeURIComponent(selectedCareerId)}`
     );
-    const el = document.getElementById("skill-gap-analysis-section");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   // --------------------------------------------------------------------------
@@ -438,7 +366,7 @@ export default function CareerTransitionRoadmapSection({
             {requiresTranslation && (
               <div className="pt-2">
                 <a
-                  href="#skill-translation"
+                  href="/dashboard/skill-translation"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#344536] hover:opacity-95"
                 >
                   <Sparkles size={12} />
@@ -464,6 +392,7 @@ export default function CareerTransitionRoadmapSection({
               setSelectedCareerId(null);
               setRoadmapData(null);
               setError(null);
+              router.replace("/dashboard/roadmap", { scroll: false });
             }}
             className="text-xs font-semibold text-[#747B73] hover:underline"
           >
@@ -484,20 +413,13 @@ export default function CareerTransitionRoadmapSection({
 
   // Calculate live progress from taskStatuses
   const tasks = roadmap.tasks || [];
-  const totalTasks = tasks.length;
-
-  let completedTasksCount = 0;
-  let inProgressTasksCount = 0;
-
-  tasks.forEach((t) => {
-    const currentStatus = (isClient ? taskStatuses[t.id] : undefined) || t.status || "Not Started";
-    if (currentStatus === "Completed") completedTasksCount++;
-    if (currentStatus === "In Progress") inProgressTasksCount++;
-  });
+  const {
+    totalTasks,
+    completedTasks: completedTasksCount,
+    percentage: overallPercentage,
+  } = calculateRoadmapProgress(tasks, isClient ? taskStatuses : {});
 
   const remainingTasksCount = totalTasks - completedTasksCount;
-  const overallPercentage =
-    totalTasks > 0 ? Math.round((completedTasksCount / totalTasks) * 100) : 100;
 
   return (
     <div

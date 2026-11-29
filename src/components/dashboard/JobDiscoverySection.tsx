@@ -415,7 +415,7 @@ export default function JobDiscoverySection({
             </div>
           </div>
           <Link
-            href="#skill-translation"
+            href="/dashboard/skill-translation"
             className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#344536] hover:opacity-95 shrink-0"
           >
             Translate Skills

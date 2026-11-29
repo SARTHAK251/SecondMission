@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Target,
   Briefcase,
@@ -23,12 +24,15 @@ import type { CareerMatch } from "@/types/career";
 interface CareerRecommendationsSectionProps {
   isOnboardingComplete: boolean;
   onSelectCareer?: (careerId: string) => void;
+  selectedCareerId?: string | null;
 }
 
 export default function CareerRecommendationsSection({
   isOnboardingComplete,
   onSelectCareer,
+  selectedCareerId = null,
 }: CareerRecommendationsSectionProps) {
+  const router = useRouter();
   const [recommendations, setRecommendations] = useState<CareerMatch[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,15 +90,7 @@ export default function CareerRecommendationsSection({
     if (onSelectCareer) {
       onSelectCareer(careerId);
     }
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("select-career-skill-gap", { detail: { careerId } })
-      );
-      const target = document.getElementById("skill-gap-analysis-section");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    router.push(`/dashboard/skill-gap?careerId=${encodeURIComponent(careerId)}`);
   };
 
   // Handler to view Career Transition Roadmap for a selected career
@@ -102,15 +98,7 @@ export default function CareerRecommendationsSection({
     if (onSelectCareer) {
       onSelectCareer(careerId);
     }
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("select-career-roadmap", { detail: { careerId } })
-      );
-      const target = document.getElementById("career-roadmap-section");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    router.push(`/dashboard/roadmap?careerId=${encodeURIComponent(careerId)}`);
   };
 
   // State A: Incomplete Onboarding
@@ -228,7 +216,7 @@ export default function CareerRecommendationsSection({
             {requiresTranslation && (
               <div className="pt-2">
                 <a
-                  href="#skill-translation"
+                  href="/dashboard/skill-translation"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#344536] hover:opacity-95"
                 >
                   <Sparkles size={12} />
@@ -269,12 +257,12 @@ export default function CareerRecommendationsSection({
             >
               <span>Update Career Preferences</span>
             </Link>
-            <a
-              href="#skill-translation"
+            <Link
+              href="/dashboard/skill-translation"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#344536]"
             >
               <span>Review Skill Translation</span>
-            </a>
+            </Link>
           </div>
         </div>
       )}
@@ -306,7 +294,10 @@ export default function CareerRecommendationsSection({
                 <div
                   key={career.id}
                   className="bg-white rounded-xl p-5 sm:p-6 border transition-all hover:shadow-md space-y-4"
-                  style={{ borderColor: "#E8EAE6" }}
+                  style={{
+                    borderColor:
+                      career.id === selectedCareerId ? "#4B6043" : "#E8EAE6",
+                  }}
                 >
                   {/* Top line: Role, Seniority, Industry, Alignment Score */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -315,6 +306,11 @@ export default function CareerRecommendationsSection({
                         <h4 className="text-base font-bold text-[#344536]">
                           {career.title}
                         </h4>
+                        {career.id === selectedCareerId && (
+                          <span className="rounded-full bg-[#EDF1EA] px-2 py-0.5 text-[10px] font-semibold text-[#344536]">
+                            Selected career
+                          </span>
+                        )}
                         <span
                           className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#FAFAF7] text-[#747B73] border border-[#E8EAE6]"
                         >

@@ -1,26 +1,44 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { User as UserIcon } from "lucide-react";
-import type { User } from "@supabase/supabase-js";
+import { usePathname, useSearchParams } from "next/navigation";
 import SignOutButton from "./SignOutButton";
 
 interface DashboardHeaderProps {
-  user: User;
+  fullName: string;
+  email: string;
 }
 
-export default function DashboardHeader({ user }: DashboardHeaderProps) {
-  const fullName =
-    user.user_metadata?.full_name ||
-    user.email?.split("@")[0] ||
-    "Veteran";
+const PAGE_TITLES: Record<string, string> = {
+  "/dashboard": "Dashboard Overview",
+  "/dashboard/profile": "My Profile",
+  "/dashboard/skill-translation": "AI Skill Translation",
+  "/dashboard/careers": "Career Recommendations",
+  "/dashboard/skill-gap": "Skill Gap Analysis",
+  "/dashboard/roadmap": "Career Transition Roadmap",
+  "/dashboard/jobs": "Job Discovery",
+};
 
-  const initials = fullName
-    .split(" ")
-    .map((part: string) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase() || "SM";
+export default function DashboardHeader({
+  fullName,
+  email,
+}: DashboardHeaderProps) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const careerId = searchParams.get("careerId");
+  const title = PAGE_TITLES[pathname] || "Dashboard";
+  const dashboardHref = careerId
+    ? `/dashboard?careerId=${encodeURIComponent(careerId)}`
+    : "/dashboard";
+  const initials =
+    fullName
+      .split(" ")
+      .map((part) => part[0])
+      .filter(Boolean)
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "SM";
 
   return (
     <header
@@ -29,9 +47,8 @@ export default function DashboardHeader({ user }: DashboardHeaderProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand */}
           <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-2">
+            <Link href={dashboardHref} className="flex items-center gap-2">
               <span
                 className="text-lg sm:text-xl font-bold tracking-tight"
                 style={{ color: "#344536" }}
@@ -47,16 +64,16 @@ export default function DashboardHeader({ user }: DashboardHeaderProps) {
                 color: "#747B73",
               }}
             >
-              Transition Portal
+              {title}
             </span>
           </div>
 
-          {/* User & Actions */}
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-2.5">
               <div
                 className="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-                style={{ backgroundColor: "#344536", color: "#4B6043" }}
+                style={{ backgroundColor: "#344536", color: "#B8C4B0" }}
+                aria-hidden="true"
               >
                 {initials}
               </div>
@@ -67,16 +84,23 @@ export default function DashboardHeader({ user }: DashboardHeaderProps) {
                 >
                   {fullName}
                 </p>
-                <p className="text-[10px] truncate max-w-[150px]" style={{ color: "#747B73" }}>
-                  {user.email}
+                <p
+                  className="text-[10px] truncate max-w-[150px]"
+                  style={{ color: "#747B73" }}
+                >
+                  {email}
                 </p>
               </div>
             </div>
-
             <div className="h-5 w-px bg-gray-200" aria-hidden="true" />
-
             <SignOutButton />
           </div>
+        </div>
+        <div
+          className="pb-2 text-xs font-semibold sm:hidden"
+          style={{ color: "#747B73" }}
+        >
+          {title}
         </div>
       </div>
     </header>

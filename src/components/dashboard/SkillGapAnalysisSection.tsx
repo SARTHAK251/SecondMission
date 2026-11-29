@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   BarChart3,
   CheckCircle2,
@@ -64,6 +65,7 @@ export default function SkillGapAnalysisSection({
   isOnboardingComplete,
   initialCareerId = null,
 }: SkillGapAnalysisSectionProps) {
+  const router = useRouter();
   const [selectedCareerId, setSelectedCareerId] = useState<string | null>(
     initialCareerId
   );
@@ -166,30 +168,6 @@ export default function SkillGapAnalysisSection({
     [isOnboardingComplete]
   );
 
-  // Listen for custom selection events from Career Recommendations cards
-  useEffect(() => {
-    const handleSelectEvent = (event: Event) => {
-      const customEvent = event as CustomEvent<{ careerId: string }>;
-      const targetId = customEvent.detail?.careerId;
-      if (targetId) {
-        setSelectedCareerId(targetId);
-        fetchAnalysis(targetId);
-      }
-    };
-
-    window.addEventListener(
-      "select-career-skill-gap",
-      handleSelectEvent as EventListener
-    );
-
-    return () => {
-      window.removeEventListener(
-        "select-career-skill-gap",
-        handleSelectEvent as EventListener
-      );
-    };
-  }, [fetchAnalysis]);
-
   // Handle initialCareerId change
   useEffect(() => {
     if (initialCareerId) {
@@ -222,12 +200,12 @@ export default function SkillGapAnalysisSection({
     }
   };
 
-  // Scroll back to recommendations section
+  // Return to recommendations while retaining the current career selection.
   const handleBackToRecommendations = () => {
-    const el = document.getElementById("career-recommendations-section");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    const query = selectedCareerId
+      ? `?careerId=${encodeURIComponent(selectedCareerId)}`
+      : "";
+    router.push(`/dashboard/careers${query}`);
   };
 
   // Filter requirements
@@ -415,7 +393,7 @@ export default function SkillGapAnalysisSection({
             {requiresTranslation && (
               <div className="pt-2">
                 <a
-                  href="#skill-translation"
+                  href="/dashboard/skill-translation"
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-bold text-white bg-[#344536] hover:opacity-95"
                 >
                   <Sparkles size={12} />
@@ -441,6 +419,7 @@ export default function SkillGapAnalysisSection({
               setSelectedCareerId(null);
               setAnalysisData(null);
               setError(null);
+              router.replace("/dashboard/skill-gap", { scroll: false });
             }}
             className="text-xs font-semibold text-[#747B73] hover:underline"
           >
@@ -503,13 +482,9 @@ export default function SkillGapAnalysisSection({
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => {
-              window.dispatchEvent(
-                new CustomEvent("select-career-roadmap", {
-                  detail: { careerId: career.id },
-                })
+              router.push(
+                `/dashboard/roadmap?careerId=${encodeURIComponent(career.id)}`
               );
-              const el = document.getElementById("career-roadmap-section");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
             }}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-white transition-opacity hover:opacity-95 shadow-xs cursor-pointer"
             style={{ backgroundColor: "#344536" }}

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import DashboardNavigation from "@/components/dashboard/DashboardNavigation";
 
 export const instant = false;
 
@@ -27,10 +28,20 @@ export default async function DashboardLayout({
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#FAFAF7" }}>
-      <DashboardHeader user={user} />
-      <main className="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        {children}
-      </main>
+      <DashboardHeader
+        fullName={
+          user.user_metadata?.full_name ||
+          user.email?.split("@")[0] ||
+          "Veteran"
+        }
+        email={user.email || ""}
+      />
+      <div className="flex flex-1 flex-col md:flex-row max-w-7xl w-full mx-auto">
+        <DashboardNavigation />
+        <main className="flex-1 min-w-0 py-8 px-4 sm:px-6 lg:px-8">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
