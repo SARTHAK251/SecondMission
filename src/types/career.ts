@@ -21,7 +21,7 @@ export interface CareerDefinition {
 
 export interface CareerMatch {
   career: CareerDefinition;
-  match_score: number; // 0 to 100
+  match_score: number; // 0 to 100 alignment score (profile-to-career alignment, not employment probability)
   match_tier: MatchTier;
   matched_skills: string[];
   matched_certifications: string[];

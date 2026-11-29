@@ -16,15 +16,18 @@ import {
   Lock,
   Info,
   Sparkles,
+  BarChart3,
 } from "lucide-react";
 import type { CareerMatch } from "@/types/career";
 
 interface CareerRecommendationsSectionProps {
   isOnboardingComplete: boolean;
+  onSelectCareer?: (careerId: string) => void;
 }
 
 export default function CareerRecommendationsSection({
   isOnboardingComplete,
+  onSelectCareer,
 }: CareerRecommendationsSectionProps) {
   const [recommendations, setRecommendations] = useState<CareerMatch[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -77,6 +80,38 @@ export default function CareerRecommendationsSection({
   useEffect(() => {
     fetchRecommendations();
   }, [fetchRecommendations]);
+
+  // Handler to view Skill Gap Analysis for a selected career
+  const handleViewSkillGap = (careerId: string) => {
+    if (onSelectCareer) {
+      onSelectCareer(careerId);
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("select-career-skill-gap", { detail: { careerId } })
+      );
+      const target = document.getElementById("skill-gap-analysis-section");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
+  // Handler to view Career Transition Roadmap for a selected career
+  const handleViewRoadmap = (careerId: string) => {
+    if (onSelectCareer) {
+      onSelectCareer(careerId);
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("select-career-roadmap", { detail: { careerId } })
+      );
+      const target = document.getElementById("career-roadmap-section");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   // State A: Incomplete Onboarding
   if (!isOnboardingComplete) {
@@ -162,7 +197,7 @@ export default function CareerRecommendationsSection({
                 Civilian Career Pathways
               </h2>
               <p className="text-xs" style={{ color: "#456789" }}>
-                Deterministic career matching based on demonstrated skills, education, and target preferences
+                Deterministic career matching based on demonstrated skills, education, and target preferences. Alignment Score reflects profile-to-career alignment, not employment probability.
               </p>
             </div>
           </div>
@@ -224,9 +259,8 @@ export default function CareerRecommendationsSection({
             No Direct Career Matches Found
           </h3>
           <p className="text-xs leading-relaxed max-w-lg mx-auto" style={{ color: "#456789" }}>
-            We could not identify civilian careers meeting the minimum 60% alignment score with your
-            current profile. Updating your preferred roles or enriching your military duties in the
-            Skill Translation section will expand matching opportunities.
+            We could not identify civilian careers meeting the minimum 60-point alignment score threshold with your
+            current profile. Alignment scores reflect profile-to-career alignment rather than hiring probability. Our current catalogue focuses on Operations, Logistics & Supply Chain, IT & Cybersecurity, Corporate Security & Risk, Project Management, and Administration. If your background is in specialized fields (such as clinical healthcare or aviation), direct matches may be limited until those domains are added to the catalogue.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
@@ -256,7 +290,7 @@ export default function CareerRecommendationsSection({
               Top Recommended Roles ({recommendations.length})
             </h3>
             <span className="text-[11px] text-[#456789]">
-              Ranked mathematically by skill, education, and target alignment
+              Ranked by profile-to-career alignment score (0–100), reflecting demonstrated skill overlap rather than hiring probability
             </span>
           </div>
 
@@ -274,7 +308,7 @@ export default function CareerRecommendationsSection({
                   className="bg-white rounded-xl p-5 sm:p-6 border transition-all hover:shadow-md space-y-4"
                   style={{ borderColor: "#E8EDF3" }}
                 >
-                  {/* Top line: Role, Seniority, Industry, Match Score */}
+                  {/* Top line: Role, Seniority, Industry, Alignment Score */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -293,7 +327,7 @@ export default function CareerRecommendationsSection({
                       </div>
                     </div>
 
-                    {/* Match Score & Tier Badge */}
+                    {/* Alignment Score & Tier Badge */}
                     <div className="flex items-center gap-2 shrink-0">
                       <div
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${
@@ -303,6 +337,7 @@ export default function CareerRecommendationsSection({
                             ? "bg-blue-50 text-blue-800 border-blue-200"
                             : "bg-amber-50 text-amber-800 border-amber-200"
                         }`}
+                        title="Alignment Score is a measure of profile-to-career alignment, not an employment probability guarantee."
                       >
                         {isDirectMatch ? (
                           <CheckCircle2 size={14} className="text-emerald-600" />
@@ -311,7 +346,7 @@ export default function CareerRecommendationsSection({
                         ) : (
                           <Compass size={14} className="text-amber-600" />
                         )}
-                        <span>{match_score}% Match &bull; {match_tier}</span>
+                        <span>Alignment Score: {match_score} &bull; {match_tier}</span>
                       </div>
                     </div>
                   </div>
@@ -325,7 +360,7 @@ export default function CareerRecommendationsSection({
                   {reasons && reasons.length > 0 && (
                     <div className="bg-[#F8FAFC] rounded-lg p-3.5 border border-[#E8EDF3] space-y-1.5">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-[#142B45]">
-                        Match Analysis
+                        Alignment Analysis
                       </p>
                       <ul className="space-y-1 text-xs text-[#142B45]">
                         {reasons.map((reason, idx) => (
@@ -393,6 +428,33 @@ export default function CareerRecommendationsSection({
                         <Info size={11} className="shrink-0 mt-0.5 text-gray-400" />
                         <span>Bridge skills are development opportunities to accelerate advancement, not confirmed deficiencies.</span>
                       </p>
+                    </div>
+                  </div>
+
+                  {/* Skill Gap & Roadmap Actions */}
+                  <div className="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span className="text-[11px] text-[#456789]">
+                      Inspect competency breakdown, evidence quotes, and phased transition roadmaps.
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleViewRoadmap(career.id)}
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border border-gray-200 bg-white hover:bg-gray-50 text-[#142B45] transition-colors cursor-pointer shadow-xs"
+                      >
+                        <Compass size={13} />
+                        <span>Roadmap</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleViewSkillGap(career.id)}
+                        className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white transition-opacity hover:opacity-95 shrink-0 cursor-pointer shadow-xs"
+                        style={{ backgroundColor: "#142B45" }}
+                      >
+                        <BarChart3 size={13} />
+                        <span>View Skill Gap</span>
+                        <ArrowRight size={13} />
+                      </button>
                     </div>
                   </div>
                 </div>

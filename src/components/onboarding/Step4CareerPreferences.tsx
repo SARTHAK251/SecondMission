@@ -78,8 +78,12 @@ export default function Step4CareerPreferences({
             Click to select the sectors where you want SecondMission to match opportunities.
           </p>
 
+          {/* Display all canonical industries plus any previously saved custom/legacy selections */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {POPULAR_INDUSTRIES.map((industry) => {
+            {[
+              ...POPULAR_INDUSTRIES,
+              ...formData.preferred_industries.filter((i) => !POPULAR_INDUSTRIES.includes(i)),
+            ].map((industry) => {
               const isSelected = formData.preferred_industries.includes(industry);
               return (
                 <button

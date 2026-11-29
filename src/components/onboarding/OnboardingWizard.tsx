@@ -172,6 +172,7 @@ export default function OnboardingWizard({
           preferred_roles: formData.preferred_roles,
           preferred_location: formData.preferred_location.trim(),
           onboarding_completed: completed,
+          security_certified: completed ? securityConfirmed : undefined,
         }),
       });
 
@@ -187,6 +188,14 @@ export default function OnboardingWizard({
           }
         }
         return { success: false, error: errorMsg };
+      }
+
+      // Synchronize client form state with verified server completion status
+      if (result.profile?.onboarding_completed !== undefined) {
+        setFormData((prev) => ({
+          ...prev,
+          onboarding_completed: result.profile.onboarding_completed,
+        }));
       }
 
       return { success: true };

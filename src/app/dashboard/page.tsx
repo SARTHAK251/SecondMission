@@ -14,11 +14,17 @@ import {
   UserCheck,
   Edit2,
   Sparkles,
+  BarChart3,
+  Compass,
+  Briefcase,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { VeteranProfile } from "@/types/onboarding";
 import SkillTranslationSection from "@/components/dashboard/SkillTranslationSection";
 import CareerRecommendationsSection from "@/components/dashboard/CareerRecommendationsSection";
+import SkillGapAnalysisSection from "@/components/dashboard/SkillGapAnalysisSection";
+import CareerTransitionRoadmapSection from "@/components/dashboard/CareerTransitionRoadmapSection";
+import JobDiscoverySection from "@/components/dashboard/JobDiscoverySection";
 
 export const instant = false;
 
@@ -61,6 +67,12 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         year: "numeric",
       })
     : "Recently";
+
+  const defaultJobRole =
+    profile?.preferred_roles?.[0] ||
+    profile?.preferred_industries?.[0] ||
+    "Operations Manager";
+  const defaultJobLocation = profile?.preferred_location || "India";
 
   return (
     <div className="space-y-8">
@@ -408,12 +420,34 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <CareerRecommendationsSection isOnboardingComplete={isOnboardingComplete} />
       </section>
 
+      {/* Skill Gap Analysis Section */}
+      <section id="skill-gap-analysis-section" className="scroll-mt-6">
+        <SkillGapAnalysisSection isOnboardingComplete={isOnboardingComplete} />
+      </section>
+
+      {/* Career Transition Roadmap Section */}
+      <section id="career-roadmap-section" className="scroll-mt-6">
+        <CareerTransitionRoadmapSection
+          isOnboardingComplete={isOnboardingComplete}
+          userId={user.id}
+        />
+      </section>
+
+      {/* Real-World Job Discovery Section */}
+      <section id="job-discovery-section" className="scroll-mt-6">
+        <JobDiscoverySection
+          isOnboardingComplete={isOnboardingComplete}
+          defaultRole={defaultJobRole}
+          defaultLocation={defaultJobLocation}
+        />
+      </section>
+
       {/* Core Mission Modules */}
       <div>
         <h2 className="text-lg font-bold mb-4" style={{ color: "#142B45" }}>
           Transition Modules
         </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {[
             {
               title: "AI Skill Translation",
@@ -423,25 +457,32 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               status: isOnboardingComplete ? "Ready" : "Step 1",
             },
             {
-              title: "Smart Resume Builder",
-              desc: "Build an ATS-optimized professional resume tailored to corporate hiring standards.",
-              icon: FileText,
-              href: isOnboardingComplete ? "/#features" : "/onboarding",
-              status: isOnboardingComplete ? "Ready" : "Step 2",
-            },
-            {
               title: "Career Recommendations",
               desc: "View civilian roles mathematically matched to your leadership and technical skills.",
               icon: Target,
               href: isOnboardingComplete ? "#career-recommendations-section" : "/onboarding",
+              status: isOnboardingComplete ? "Ready" : "Step 2",
+            },
+            {
+              title: "Skill Gap Analysis",
+              desc: "Assess competency overlap, review evidence, and identify growth areas for any career.",
+              icon: BarChart3,
+              href: isOnboardingComplete ? "#skill-gap-analysis-section" : "/onboarding",
               status: isOnboardingComplete ? "Ready" : "Step 3",
             },
             {
-              title: "Veteran Mentorship",
-              desc: "Connect with veterans already thriving in your target civilian industry.",
-              icon: Users,
-              href: "/#features",
-              status: "Step 4",
+              title: "Transition Roadmap",
+              desc: "Personalized milestone-based development roadmap with practical tasks and timelines.",
+              icon: Compass,
+              href: isOnboardingComplete ? "#career-roadmap-section" : "/onboarding",
+              status: isOnboardingComplete ? "Ready" : "Step 4",
+            },
+            {
+              title: "Job Discovery",
+              desc: "Search real civilian job openings across India aggregated live from Jooble and Adzuna.",
+              icon: Briefcase,
+              href: isOnboardingComplete ? "#job-discovery-section" : "/onboarding",
+              status: isOnboardingComplete ? "Ready" : "Step 5",
             },
           ].map((item) => {
             const Icon = item.icon;

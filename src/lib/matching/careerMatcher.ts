@@ -22,7 +22,7 @@ function normalize(str: string): string {
  * Checks whether two phrases share significant conceptual or keyword overlap
  * without relying on naive single-character substrings.
  */
-function phrasesOverlap(phraseA: string, phraseB: string): boolean {
+export function phrasesOverlap(phraseA: string, phraseB: string): boolean {
   const normA = normalize(phraseA);
   const normB = normalize(phraseB);
 
@@ -44,9 +44,13 @@ function phrasesOverlap(phraseA: string, phraseB: string): boolean {
     }
   }
 
+  const tokensBArray = normB.split(" ").filter((w) => w.length >= 4);
+
   return (
     sharedCount >= 2 ||
-    (tokensA.length === 1 && sharedCount === 1 && normA.length >= 5)
+    ((tokensA.length === 1 || tokensBArray.length === 1) &&
+      sharedCount === 1 &&
+      (normA.length >= 5 || normB.length >= 5))
   );
 }
 
@@ -66,8 +70,166 @@ export function getEducationRank(qualification: string): number {
 }
 
 /**
+ * Synonym mapping to harmonize legacy onboarding industry choices
+ * with the 8 canonical catalogue industries without breaking saved profiles.
+ */
+export const INDUSTRY_SYNONYM_MAP: Record<string, string[]> = {
+  "operations": [
+    "operations",
+    "operations management",
+    "advanced manufacturing",
+    "manufacturing",
+  ],
+  "logistics and supply chain": [
+    "logistics and supply chain",
+    "logistics & supply chain",
+    "logistics",
+    "supply chain",
+    "transportation",
+  ],
+  "information technology": [
+    "information technology",
+    "technology & software",
+    "technology and software",
+    "tech",
+    "it",
+    "cybersecurity",
+    "software",
+  ],
+  "corporate security and risk": [
+    "corporate security and risk",
+    "corporate security & risk",
+    "defense & aerospace",
+    "security & defense",
+    "security",
+    "risk management",
+  ],
+  "project management": [
+    "project management",
+    "program management",
+    "pmo",
+    "consulting & professional services",
+  ],
+  "administration and facilities": [
+    "administration and facilities",
+    "administration & facilities",
+    "facilities & maintenance",
+    "facilities",
+    "administration",
+  ],
+  "training and human resources": [
+    "training and human resources",
+    "training & human resources",
+    "human resources",
+    "hr",
+    "corporate training",
+  ],
+  "business management": [
+    "business management",
+    "general management",
+    "business operations",
+  ],
+};
+
+/**
+ * Synonym mapping for legacy onboarding role choices to canonical catalog career IDs.
+ */
+export const ROLE_SYNONYM_MAP: Record<string, string[]> = {
+  "operations-manager": [
+    "operations manager",
+    "general operations manager",
+  ],
+  "operations-supervisor": [
+    "operations supervisor",
+    "shift supervisor",
+    "operations coordinator",
+  ],
+  "logistics-supply-chain-coordinator": [
+    "logistics & supply chain coordinator",
+    "logistics & supply chain analyst",
+    "logistics coordinator",
+    "supply chain analyst",
+    "supply chain coordinator",
+    "logistics analyst",
+  ],
+  "warehouse-distribution-manager": [
+    "warehouse & distribution hub manager",
+    "warehouse manager",
+    "distribution manager",
+  ],
+  "project-manager-pmo": [
+    "project / program manager",
+    "project manager",
+    "program manager",
+    "pmo lead",
+  ],
+  "project-coordinator-associate": [
+    "project coordinator & delivery associate",
+    "project coordinator",
+  ],
+  "corporate-security-manager": [
+    "corporate security & asset protection manager",
+    "security manager",
+    "corporate security manager",
+    "risk management specialist",
+  ],
+  "risk-compliance-analyst": [
+    "enterprise risk & compliance analyst",
+    "risk management specialist",
+    "risk analyst",
+    "compliance analyst",
+  ],
+  "it-systems-administrator": [
+    "it support & systems administrator",
+    "systems / network engineer",
+    "systems administrator",
+    "it administrator",
+    "systems engineer",
+  ],
+  "cybersecurity-operations-analyst": [
+    "cybersecurity operations analyst",
+    "cybersecurity analyst",
+    "information security analyst",
+  ],
+  "network-operations-specialist": [
+    "network operations center (noc) specialist",
+    "systems / network engineer",
+    "noc specialist",
+    "network engineer",
+  ],
+  "facilities-infrastructure-manager": [
+    "facilities & campus operations manager",
+    "facilities & maintenance lead",
+    "facilities manager",
+    "maintenance lead",
+  ],
+  "maintenance-utilities-supervisor": [
+    "equipment maintenance & utilities supervisor",
+    "facilities & maintenance lead",
+    "maintenance supervisor",
+  ],
+  "corporate-training-specialist": [
+    "corporate trainer & instructional specialist",
+    "team & training coordinator",
+    "training coordinator",
+    "corporate trainer",
+  ],
+  "leadership-development-lead": [
+    "leadership & team development lead",
+    "team & training coordinator",
+    "leadership coach",
+  ],
+  "general-operations-manager": [
+    "general business operations lead",
+    "data / business analyst",
+    "business operations lead",
+  ],
+};
+
+/**
  * Deterministically evaluates and ranks civilian career matches for a veteran
- * based on verified skills, preferences, education, certifications, and experience.
+ * based on demonstrated skills, preferences, education, certifications, and experience.
+ * Produces an Alignment Score (0-100) reflecting profile-to-career alignment.
  */
 export function matchCareers(
   translation: TranslationResponse | null,
@@ -96,15 +258,12 @@ export function matchCareers(
     // ==========================================
     // PILLAR A: Skill & Competency Overlap (Max 40 pts)
     // ==========================================
-    let competencyMatchScore = 0;
     const totalCompetencies = Math.max(career.core_competencies.length, 1);
 
+    // 1. Each core competency is evaluated independently against veteran skills
     for (const competency of career.core_competencies) {
-      const isMatched = veteranSkills.some(
-        (vs) =>
-          phrasesOverlap(vs.civilian_skill, competency) ||
-          phrasesOverlap(vs.category, competency) ||
-          career.required_skills.some((rs) => phrasesOverlap(vs.civilian_skill, rs))
+      const isMatched = veteranSkills.some((vs) =>
+        phrasesOverlap(vs.civilian_skill, competency)
       );
 
       if (isMatched) {
@@ -114,27 +273,69 @@ export function matchCareers(
       }
     }
 
-    // Direct competency proportion (up to 32 pts)
-    const matchedProportion = matchedSkills.length / totalCompetencies;
-    competencyMatchScore += matchedProportion * 32;
+    // Direct competency proportion (up to 24 pts)
+    const competencyScore = (matchedSkills.length / totalCompetencies) * 24;
 
-    // Category / Domain alignment bonus (up to 8 pts)
+    // 2. Required-skill overlap is calculated separately and only once per career (up to 8 pts)
+    const matchedRequiredSkills: string[] = [];
+    const totalRequiredSkills = Math.max(career.required_skills.length, 1);
+
+    for (const reqSkill of career.required_skills) {
+      const isReqMatched = veteranSkills.some((vs) =>
+        phrasesOverlap(vs.civilian_skill, reqSkill)
+      );
+      if (isReqMatched) {
+        matchedRequiredSkills.push(reqSkill);
+      }
+    }
+
+    const requiredSkillScore =
+      (matchedRequiredSkills.length / totalRequiredSkills) * 8;
+
+    // 3. Category / Domain alignment bonus (up to 8 pts)
     const categoryOverlap = career.matched_categories.some(
       (cat) =>
         phrasesOverlap(profile.service_category || "", cat) ||
         veteranSkills.some((vs) => phrasesOverlap(vs.category, cat))
     );
 
-    if (categoryOverlap) {
-      competencyMatchScore += 8;
+    const categoryScore = categoryOverlap ? 8 : 0;
+
+    const pillarAScore = Math.min(
+      40,
+      Math.round(competencyScore + requiredSkillScore + categoryScore)
+    );
+
+    // ==========================================
+    // MINIMUM DEMONSTRATED-SKILL EVIDENCE REQUIREMENT
+    // ==========================================
+    // A career recommendation requires demonstrated transferable skill evidence.
+    // Preferences, education, and experience bonuses cannot independently qualify an unsupported career.
+    const hasDemonstratedSkillEvidence =
+      matchedSkills.length >= 1 || matchedRequiredSkills.length >= 2;
+
+    if (!hasDemonstratedSkillEvidence) {
+      continue;
     }
 
-    const pillarAScore = Math.min(40, Math.round(competencyMatchScore));
+    // Combined demonstrated skills (matched competencies + unique matched required skills)
+    const demonstratedSkills = [
+      ...matchedSkills,
+      ...matchedRequiredSkills.filter(
+        (rs) => !matchedSkills.some((ms) => phrasesOverlap(ms, rs))
+      ),
+    ];
 
+    // Skill evidence explanation (strictly reflects actual evidence, never described as "verified")
     if (matchedSkills.length > 0) {
       const displaySkills = matchedSkills.slice(0, 2).join(" & ");
       reasons.push(
-        `Demonstrates verified operational competencies in ${displaySkills}.`
+        `Demonstrates operational competencies in ${displaySkills}.`
+      );
+    } else if (matchedRequiredSkills.length > 0) {
+      const displayReq = matchedRequiredSkills.slice(0, 2).join(" & ");
+      reasons.push(
+        `Demonstrates transferable foundation skills in ${displayReq}.`
       );
     }
 
@@ -145,21 +346,32 @@ export function matchCareers(
 
     // Preferred Role match (up to 15 pts)
     let matchedRoleName = "";
+    const careerSynonyms = (ROLE_SYNONYM_MAP[career.id] || []).map(normalize);
+    const normCareerTitle = normalize(career.title);
+
     const roleExact = veteranPreferredRoles.some((pr) => {
-      if (normalize(pr) === normalize(career.title)) {
+      const normPr = normalize(pr);
+      if (normPr === normCareerTitle || careerSynonyms.includes(normPr)) {
         matchedRoleName = pr;
         return true;
       }
       return false;
     });
 
-    const rolePartial = !roleExact && veteranPreferredRoles.some((pr) => {
-      if (phrasesOverlap(pr, career.title)) {
-        matchedRoleName = pr;
-        return true;
-      }
-      return false;
-    });
+    const rolePartial =
+      !roleExact &&
+      veteranPreferredRoles.some((pr) => {
+        if (phrasesOverlap(pr, career.title)) {
+          matchedRoleName = pr;
+          return true;
+        }
+        const synonyms = ROLE_SYNONYM_MAP[career.id] || [];
+        if (synonyms.some((s) => phrasesOverlap(pr, s))) {
+          matchedRoleName = pr;
+          return true;
+        }
+        return false;
+      });
 
     if (roleExact) {
       pillarBScore += 15;
@@ -170,11 +382,20 @@ export function matchCareers(
     }
 
     // Preferred Industry match (up to 10 pts)
-    const industryMatched = veteranPreferredIndustries.some(
-      (pi) =>
-        normalize(pi) === normalize(career.industry) ||
-        phrasesOverlap(pi, career.industry)
-    );
+    const normCareerIndustry = normalize(career.industry);
+    const industrySynonyms = (INDUSTRY_SYNONYM_MAP[normCareerIndustry] || []).map(normalize);
+
+    const industryMatched = veteranPreferredIndustries.some((pi) => {
+      const normPi = normalize(pi);
+      if (normPi === normCareerIndustry || industrySynonyms.includes(normPi)) {
+        return true;
+      }
+      if (phrasesOverlap(pi, career.industry)) {
+        return true;
+      }
+      const rawSynonyms = INDUSTRY_SYNONYM_MAP[normCareerIndustry] || [];
+      return rawSynonyms.some((s) => phrasesOverlap(pi, s));
+    });
 
     if (industryMatched) {
       pillarBScore += 10;
@@ -225,7 +446,6 @@ export function matchCareers(
 
     switch (career.seniority_level) {
       case "Entry":
-        // Any veteran service duration meets entry baseline
         pillarDScore = 15;
         break;
       case "Mid":
@@ -275,7 +495,7 @@ export function matchCareers(
         career,
         match_score: totalScore,
         match_tier: matchTier,
-        matched_skills: matchedSkills,
+        matched_skills: demonstratedSkills,
         matched_certifications: matchedCertifications,
         bridge_skills: bridgeSkills.slice(0, 3), // Top 3 priority bridge competencies
         reasons: reasons.slice(0, 4), // Concise, high-value reasons
@@ -283,6 +503,6 @@ export function matchCareers(
     }
   }
 
-  // Sort descending by match score and return top 5
+  // Sort descending by alignment score and return top 5
   return results.sort((a, b) => b.match_score - a.match_score).slice(0, 5);
 }

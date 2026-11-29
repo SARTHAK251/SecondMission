@@ -10,6 +10,8 @@ export interface VeteranProfile {
   location: string;
   years_of_service: number;
   service_category: string;
+  rank_level?: string;
+  military_role_title?: string;
   responsibilities: string;
   highest_qualification: string;
   certifications: string[];
@@ -17,6 +19,7 @@ export interface VeteranProfile {
   preferred_roles: string[];
   preferred_location: string;
   onboarding_completed: boolean;
+  security_certified?: boolean;
   created_at?: string;
   updated_at?: string;
 }
@@ -32,6 +35,8 @@ export const INITIAL_ONBOARDING_DATA: OnboardingFormData = {
   location: "",
   years_of_service: 4,
   service_category: "",
+  rank_level: "",
+  military_role_title: "",
   responsibilities: "",
   highest_qualification: "",
   certifications: [],
@@ -39,6 +44,7 @@ export const INITIAL_ONBOARDING_DATA: OnboardingFormData = {
   preferred_roles: [],
   preferred_location: "",
   onboarding_completed: false,
+  security_certified: false,
 };
 
 export const SERVICE_CATEGORIES = [
@@ -76,25 +82,27 @@ export const POPULAR_CERTIFICATIONS = [
 ];
 
 export const POPULAR_INDUSTRIES = [
-  "Technology & Software",
-  "Defense & Aerospace",
-  "Logistics & Supply Chain",
-  "Healthcare & Life Sciences",
-  "Financial Services & Banking",
-  "Energy, Utilities & Renewables",
-  "Government & Public Sector",
-  "Consulting & Professional Services",
-  "Advanced Manufacturing",
+  "Operations",
+  "Logistics and Supply Chain",
+  "Information Technology",
+  "Corporate Security and Risk",
+  "Project Management",
+  "Administration and Facilities",
+  "Training and Human Resources",
+  "Business Management",
 ];
 
 export const POPULAR_ROLES = [
   "Operations Manager",
+  "Operations Supervisor",
   "Project / Program Manager",
-  "Logistics & Supply Chain Analyst",
-  "Systems / Network Engineer",
-  "Cybersecurity Analyst",
-  "Facilities & Maintenance Lead",
-  "Risk Management Specialist",
-  "Team & Training Coordinator",
-  "Data / Business Analyst",
+  "Logistics & Supply Chain Coordinator",
+  "Warehouse & Distribution Hub Manager",
+  "Corporate Security & Asset Protection Manager",
+  "Enterprise Risk & Compliance Analyst",
+  "IT Support & Systems Administrator",
+  "Cybersecurity Operations Analyst",
+  "Facilities & Campus Operations Manager",
+  "Corporate Trainer & Instructional Specialist",
+  "General Business Operations Lead",
 ];

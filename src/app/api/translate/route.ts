@@ -124,6 +124,16 @@ export async function POST() {
       );
     }
 
+    if (responsibilities.length > 4000) {
+      return NextResponse.json(
+        {
+          error:
+            "Military responsibilities exceed maximum allowed length of 4000 characters.",
+        },
+        { status: 400 }
+      );
+    }
+
     if (!serviceCategory) {
       return NextResponse.json(
         { error: "Primary service category is required to generate translations." },
@@ -131,9 +141,64 @@ export async function POST() {
       );
     }
 
+    if (serviceCategory.length > 60) {
+      return NextResponse.json(
+        { error: "Service category exceeds maximum allowed length of 60 characters." },
+        { status: 400 }
+      );
+    }
+
     if (!highestQualification) {
       return NextResponse.json(
         { error: "Highest qualification is required to generate translations." },
+        { status: 400 }
+      );
+    }
+
+    if (highestQualification.length > 100) {
+      return NextResponse.json(
+        { error: "Highest qualification exceeds maximum allowed length of 100 characters." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      !Number.isFinite(yearsOfService) ||
+      yearsOfService < 0 ||
+      yearsOfService > 60
+    ) {
+      return NextResponse.json(
+        { error: "Years of service must be a valid finite number between 0 and 60." },
+        { status: 400 }
+      );
+    }
+
+    if (certifications.length > 20) {
+      return NextResponse.json(
+        { error: "Profile exceeds maximum limit of 20 certifications." },
+        { status: 400 }
+      );
+    }
+
+    for (const cert of certifications) {
+      if (typeof cert !== "string" || cert.length > 100) {
+        return NextResponse.json(
+          { error: "Individual certification names cannot exceed 100 characters." },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (profile.military_role_title && profile.military_role_title.length > 100) {
+      return NextResponse.json(
+        { error: "Military role title cannot exceed 100 characters." },
+        { status: 400 }
+      );
+    }
+
+    if (profile.rank_level && profile.rank_level.length > 60) {
+      return NextResponse.json(
+        { error: "Rank level cannot exceed 60 characters." },
         { status: 400 }
       );
     }
